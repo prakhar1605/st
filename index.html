@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<title>NPTEL Revision - Big Data and Photonics</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14171f;--mut:#667085;--line:#e3e6ee;--acc:#4f46e5;--accbg:#eef0ff;--ok:#12805c;--okbg:#e4f6ee;--bad:#c0392b;--badbg:#fdeceb;--warn:#b7791f;--warnbg:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--ink:#eceef4;--mut:#98a0b3;--line:#2a2f3d;--acc:#8b86ff;--accbg:#22244a;--ok:#4cd6a0;--okbg:#10332a;--bad:#ff8a7d;--badbg:#3a1b19;--warn:#f0b955;--warnbg:#3a2e12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.subjects{grid-template-columns:1fr}}
+.sbtn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.sbtn b{display:block;font-size:19px;margin-bottom:4px}
+.sbtn span{color:var(--mut);font-size:13px}
+.sbtn:hover:not(:disabled){border-color:var(--acc)}
+.sbtn:disabled{opacity:.55;cursor:not-allowed}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.back{background:none;border:none;color:var(--acc);font:inherit;cursor:pointer;padding:6px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:none;background:none;color:var(--ink);padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.meta{font-size:12px;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.qt{white-space:pre-line;font-weight:600;margin-bottom:12px}
+.fig{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:13px;margin-bottom:10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;cursor:pointer}
+.opt .k{font-weight:700;min-width:20px;color:var(--mut)}
+.opt .tx{white-space:pre-line;flex:1}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.opt:disabled{cursor:default}
+.exp{background:var(--accbg);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:6px;white-space:pre-line}
+.verdict{font-weight:700;margin:6px 0}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.sbm{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer;margin-top:2px}
+.weak{border:1px solid var(--line);background:none;color:var(--mut);border-radius:8px;padding:2px 8px;font-size:12px;cursor:pointer}
+.weak.on{color:var(--warn);border-color:var(--warn)}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.res .big{font-size:40px;font-weight:800;color:var(--acc)}
+.hide{display:none}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{flex:1;min-width:140px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit}
+.ans input.ok{border-color:var(--ok);background:var(--okbg)}
+.ans input.bad{border-color:var(--bad);background:var(--badbg)}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+.sbtn.wide{grid-column:1/-1}
+.nsearch{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;margin:4px 0 8px}
+.ns{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.ns>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ns>summary::-webkit-details-marker{display:none}
+.ns>summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1.1}
+.ns[open]>summary::after{content:"\2212"}
+.ns .ssub{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:2px}
+.ns .nb{padding:0 14px 14px}
+.mrow{border-top:1px solid var(--line);padding:9px 0}
+.mrow:first-child{border-top:none}
+.mq{font-size:14px;color:var(--mut)}
+.mq .no{font-weight:700;color:var(--ink);margin-right:4px}
+.lec{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:1px}
+.ma{font-weight:600;margin-top:2px}
+.qa{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0}
+.qa .tag,.trap .tag{display:inline-block;background:var(--warn);color:#fff;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:.3px;margin-bottom:4px}
+.qa .qq{font-size:14px}
+.qa .aa{margin-top:3px}
+.trx{margin-top:5px;color:var(--bad);font-size:14px}
+.trap{background:var(--badbg);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;margin:10px 0}
+.trap .tag{background:var(--bad)}
+.txt,.nt{background:var(--accbg);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nt{background:transparent;border:1px dashed var(--line);color:var(--mut);font-size:14px}
+.lh{font-weight:700;margin:12px 0 4px;color:var(--acc)}
+.nb ul{margin:4px 0 6px;padding-left:20px}
+.nb li{margin:5px 0;font-size:15px}
+.tw{overflow-x:auto;margin:10px 0}
+.tw table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+.tw th,.tw td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tw th:first-child,.tw td:first-child{width:30%}
+.tw th{background:var(--accbg)}
+.tw .tt{font-weight:700;margin-bottom:4px}
+.chip.dim{opacity:.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <h1>NPTEL Revision</h1>
+    <p class="sub">Subject chun le, aur seedha practice shuru.</p>
+    <div class="subjects">
+      <button class="sbtn" id="bd"><b>Big Data Analytics</b><span id="bdinfo"></span></button>
+      <button class="sbtn" id="ph"><b>Photonics</b><span id="phinfo"></span></button>
+      <button class="sbtn wide" id="nt"><b>My Notes</b><span id="ntinfo"></span></button>
+    </div>
+  </div>
+
+  <div id="subj" class="hide">
+    <div class="bar"><button class="back" id="backBtn">&larr; Home</button><b id="sname">Big Data Analytics</b></div>
+    <div class="chips" id="weeks"></div>
+    <div class="bar">
+      <div class="seg" id="modes"><button data-m="practice" class="on">Practice</button><button data-m="rev">Quick revision</button></div>
+    </div>
+    <div class="tools">
+      <button class="tbtn" id="shuf">Shuffle</button>
+      <button class="tbtn" id="weakOnly">Weak list: <span id="wc">0</span></button>
+      <button class="tbtn" id="reset">Reset</button>
+    </div>
+    <div class="prog"><i id="pg"></i></div>
+    <div id="list"></div>
+    <div id="result"></div>
+  </div>
+
+  <div id="notes" class="hide">
+    <div class="bar"><button class="back" id="nBack">&larr; Home</button><b>My Notes</b></div>
+    <div class="chips" id="nSubj"></div>
+    <input class="nsearch" id="nSearch" type="search" placeholder="Notes mein dhundho (jaise Brewster, erbium, 1550)" autocomplete="off">
+    <div class="tools"><button class="tbtn" id="nTraps">Sirf traps</button><button class="tbtn" id="nAll">Sab kholo</button></div>
+    <div class="chips" id="nJump"></div>
+    <div id="nBody"></div>
+  </div>
+</div>
+
+<script>
+var WEEKS={1:"Introduction",2:"Data Visualization",3:"NoSQL Databases",4:"HBase",5:"Cassandra & Redis",6:"Graph DB / Neo4j / Cypher",7:"HDFS, MapReduce & MongoDB",8:"MapReduce",9:"Apache Spark / RDDs",10:"Spark Streaming"};
+var Q=[
+/* WEEK 1 */
+{w:1,t:"A processing system handles each incoming event as it arrives rather than converting the stream into a sequence of micro-batches. Which system most closely follows this processing model?",o:["Hadoop MapReduce","Apache Spark","Apache Flink","Traditional RDBMS"],a:[2],e:"Flink = true event-at-a-time streaming. Spark Streaming uses micro-batches."},
+{w:1,t:"An organization wants to retain structured, semi-structured and unstructured data largely in its original form and determine its structure when analysts later access it. Which design best satisfies this requirement?",o:["Data mart using schema-on-write","Data warehouse using schema-on-write","OLTP database using schema-on-write","Data lake using schema-on-read"],a:[3],e:"Data lake + schema-on-read: raw data pehle, structure baad mein."},
+{w:1,t:"A scientific project combines otherwise idle computing resources belonging to several geographically separated organizations to perform a common task. Which computing model best describes this arrangement?",o:["Grid computing","OLAP computing","Cluster computing","Cloud computing"],a:[0],e:"Grid = geographically distributed, multiple organizations ke shared resources."},
+{w:1,t:"An organization first places source data into the target analytical repository and performs transformations there before analysis. Which processing sequence does this describe?",o:["Transform, Load, Extract","Extract, Load, Transform","Transform, Extract, Load","Extract, Transform, Load"],a:[1],e:"ELT: Extract, Load, then Transform inside the target."},
+{w:1,t:"Two datasets X and Y contain the same number of records, arrive at approximately the same rate, and contain the same mix of formats. Dataset X contains many inaccurate and inconsistent values. Which Big Data characteristic most directly distinguishes Dataset X?",o:["Volume because record counts differ","Variety because formats differ","Veracity because reliability differs","Velocity because arrival rates differ"],a:[2],e:"Inaccurate / inconsistent data = Veracity (trustworthiness)."},
+{w:1,t:"Consider the following statements about distributed computing models:\nStatement I: Cluster computing can connect multiple computers so that they function as a single system.\nStatement II: Grid computing can aggregate resources from computers located across multiple organizations.\nStatement III: Cloud computing provides shared on-demand computing resources over a network.\n\nWhich is correct?",o:["Statements I and II are correct","Statements I, II and III are correct","Statements II and III are correct","Statements I and III are correct"],a:[1],e:"Teeno statements sahi hain."},
+{w:1,t:"Consider the following statements about traditional and distributed storage:\nStatement I: Vertical scaling increases the capacity of an existing machine.\nStatement II: Horizontal scaling distributes capacity across multiple machines.\nStatement III: Distributed storage requires all data to remain on a single physical system.",o:["Statements II and III are correct","Only Statement I is correct","Statements I, II and III are correct","Statements I and II are correct"],a:[3],e:"III galat hai: distributed storage mein data multiple machines pe hota hai."},
+{w:1,t:"For multiplication of matrix A of dimension m × n and matrix B of dimension p × q, select all correct statements. (No Partial Marking)",o:["The resulting matrix has dimension m × q","Matrix multiplication requires the condition n = p","The iterative algorithm always requires quadratic time complexity","Divide-and-conquer can partition matrices into smaller blocks"],a:[0,1,3],m:true,e:"Result = m×q, n = p zaroori, divide-and-conquer blocks use karta hai. Iterative algo quadratic nahi (naive cubic hota hai)."},
+{w:1,t:"Match the digital data type with its most appropriate example.\n\nData Types\nI. Structured Data\nII. Semi-Structured Data\nIII. Unstructured Data\nIV. Mixed Data Source\n\nExamples\nA. Digital image collection\nB. Relational employee table\nC. JSON product document\nD. Tables, JSON, and videos",o:["I→C, II→B, III→D, IV→A","I→D, II→A, III→C, IV→B","I→A, II→D, III→B, IV→C","I→B, II→C, III→A, IV→D"],a:[3],e:"Structured = relational table, Semi = JSON, Unstructured = images, Mixed = tables + JSON + videos."},
+{w:1,t:"Match the Big Data challenge with its most appropriate description.\n\nI. Data Velocity\nII. Data Retention\nIII. Data Governance\nIV. Data Visualization\n\nA. Defining management policies and standards\nB. Processing rapidly arriving information\nC. Presenting complex information understandably\nD. Choosing how long records remain useful",o:["I→A, II→C, III→D, IV→B","I→C, II→A, III→B, IV→D","I→D, II→B, III→C, IV→A","I→B, II→D, III→A, IV→C"],a:[3],e:"Velocity→B, Retention→D, Governance→A, Visualization→C."},
+{w:1,t:"Match the computing concept with its most appropriate description.\n\nI. Cloud Computing\nII. Cluster Computing\nIII. Grid Computing\nIV. Data Analytics\n\nA. Connected machines operating as one system\nB. Discovering relationships, patterns, and trends\nC. On-demand resources delivered over networks\nD. Geographically distributed shared resources",o:["I→D, II→B, III→C, IV→A","I→A, II→C, III→B, IV→D","I→C, II→A, III→D, IV→B","I→B, II→D, III→A, IV→C"],a:[2],e:"Cloud→C, Cluster→A, Grid→D, Analytics→B."},
+
+/* WEEK 2 */
+{w:2,t:"A university has two datasets:\nDataset P: Number of students in CSE, ECE, ME, and CE.\nDataset Q: Heights of 2,000 students.\n\nWhich combination is most appropriate?",o:["P: Histogram, Q: Bar chart","P: Bar chart, Q: Histogram","P: Scatter plot, Q: Pie chart","P: Histogram, Q: Histogram"],a:[1],e:"Categorical counts → Bar chart. Continuous heights → Histogram."},
+{w:2,t:"A cloud provider monitors average CPU utilization of two data centers A and B over six months. Complete the code so both trends appear on the same line graph.\n\nmonths = [\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"]\ndc_A = [45,52,58,61,70,74]\ndc_B = [50,48,55,63,66,72]\n\nplt.plot(months, dc_A, label=\"DC-A\")\n__________\nplt.xlabel(\"Month\")\nplt.ylabel(\"CPU Utilization (%)\")\nplt.legend()\nplt.show()",o:["plt.plot(months, dc_B, label=\"DC-B\")","plt.plot(dc_A, dc_B, label=\"DC-B\")","plt.line(months, dc_B, label=\"DC-B\")","plt.plot(dc_B, label=months)"],a:[0],e:"Same x (months), new y (dc_B), label string. plt.line() exist nahi karta."},
+{w:2,t:"Consider the box plot shown. Which statement is correct?",o:["Group A has the largest interquartile range and no potential outliers.","Group B has the largest interquartile range, while Group A contains a potential upper outlier.","Group C has the largest variability because its median is higher than that of Group A.","Since Group A contains an outlier, its median must be greater than its mean."],a:[1],fig:"Original question mein box plot ki image thi, yahan nahi hai. Answer key ke hisaab se.",e:"Group B → largest IQR. Group A → potential upper outlier."},
+{w:2,t:"Consider:\nplt.boxplot([A, B],\n            labels=['Group A','Group B'],\n            showmeans=True)\n\nWhat is the primary purpose of showmeans=True?",o:["It replaces the median with the mean.","It displays the mean in addition to the standard box-plot statistics.","It uses the mean to calculate the whiskers.","It removes observations above the mean."],a:[1],e:"Mean marker extra dikhta hai, median waise hi rehta hai."},
+{w:2,t:"A researcher plots 20,000 observations. Many points occupy nearly identical locations, making dense regions impossible to recognize.\n\nplt.scatter(x, y, s=15, ______)\n\nWhich completion is most appropriate for revealing overlapping observations?",o:["linewidth=20","alpha=2.0","alpha=0.25","marker=None"],a:[2],e:"Low alpha = transparency → overlapping points se dense region dark dikhta hai. alpha 0 se 1 hi hota hai."},
+{w:2,t:"Two researchers visualize the same correlation matrix.\nResearcher A fixes the heatmap range to [-1, 1], while Researcher B lets the plotting library automatically select [-0.25, 0.30] based on the observed correlations. Both use the same diverging colormap.\n\nWhich statement is most appropriate?",o:["Researcher B's heatmap may visually exaggerate relatively weak correlations because the available color range is stretched over a narrower numerical interval.","Researcher A's heatmap changes the underlying correlation coefficients.","Researcher B's heatmap is mathematically incorrect because heatmaps must always range from -1 to 1.","Both heatmaps must appear identical because they contain the same correlation matrix."],a:[0],e:"Narrow color range = weak correlations bhi strong colour mein dikhte hain. Data change nahi hota, sirf perception."},
+{w:2,t:"Five companies have market capitalizations: 1, 10, 100, 1000, 10000 billion rupees.\n\nOn a standard linear axis, the first three companies become almost indistinguishable.\n\nWhich transformation would be most useful for comparing their orders of magnitude?",o:["Reverse the y-axis","Logarithmic scale","Start the y-axis at 100","Convert the data to percentages"],a:[1],e:"Orders of magnitude ka comparison = log scale."},
+{w:2,t:"Match each scenario with the most appropriate visualization.\n\nP. A project manager wants to display start time, duration, and overlap of activities involved in constructing a new data center.\nQ. A financial analyst wants to show how an initial operating cost changes through several individual increases and decreases to arrive at the final operating cost.\nR. A researcher wants to visualize how 25 numerical variables are related to one another, with the strength and direction of each pairwise relationship represented through color.\nS. A company wants to display its revenue hierarchy as Company → Division → Product Line → Product, while showing the relative contribution of each component.\n\nVisualizations\n1. Sunburst chart\n2. Heatmap\n3. Waterfall chart\n4. Gantt chart",o:["P→1, Q→3, R→2, S→4","P→3, Q→4, R→1, S→2","P→4, Q→2, R→3, S→1","P→4, Q→3, R→2, S→1"],a:[3],e:"P→Gantt(4), Q→Waterfall(3), R→Heatmap(2), S→Sunburst(1)."},
+{w:2,t:"The shown sales data is visualized using a sunburst chart, where angular span is proportional to sales value.\nSales: Phones = 300, Laptops = 200, Men = 100, Women = 400\n(Phones and Laptops are under Electronics; Men and Women are under Clothing.)\n\nWhich statement is incorrect?",o:["Electronics occupies 180 degrees of the chart at its hierarchical level.","Phones occupy 60% of the Electronics sector.","The angular span of Women is twice that of Laptops.","Clothing occupies 40% of the chart at its hierarchical level."],a:[3],fig:"Original mein sunburst image thi. Hierarchy upar data se nikali hai.",e:"Electronics = 500, Clothing = 500, dono 50% = 180°. Isliye 'Clothing 40%' galat hai."},
+{w:2,t:"Based on the waterfall chart, suppose the Hardware Maintenance cost had been completely avoided while all other changes remained unchanged. Which statement would be correct?",o:["June operating cost would be ₹980K, representing a ₹30K increase over the March subtotal.","June operating cost would be ₹980K, representing a ₹130K increase over January.","June operating cost would remain ₹1090K because Hardware Maintenance is an intermediate floating bar.","June operating cost would be ₹950K because removing Hardware Maintenance would return the cost to the March subtotal."],a:[0],fig:"Original mein waterfall chart ki image thi, yahan nahi hai. Answer key ke hisaab se.",e:"June = ₹980K, jo March subtotal se ₹30K upar hai."},
+{w:2,t:"A bubble chart represents X on the horizontal axis, Y on the vertical axis, and variable Z using bubble area.\nObservation B has Z(B) = 9 Z(A).\n\nWhich statements are correct? (Select all)",o:["B's bubble should have 9 times the area of A's bubble.","B's bubble should have 9 times the radius of A's bubble.","B's bubble should have 3 times A's bubble radius.","Making its radius 9 times larger would exaggerate the difference between the observations."],a:[0,2,3],m:true,e:"Area ∝ Z, so Area B = 9 × Area A. Area ∝ r², so rB = √9 × rA = 3 rA. Radius 9x karna difference ko exaggerate karega."},
+
+/* WEEK 3 */
+{w:3,t:"The hierarchical, network, relational and object-oriented databases are all designed from the data perspective and follow a data schema, with little emphasis on queries. Which problems do they consequently suffer from?",o:["Loss of the ACID properties","Inability to store structured data","Scalability and query latency issues","Inability to express relationships"],a:[2]},
+{w:3,t:"A read-only query selects only three attributes of a CUSTOMER relation that has many more attributes. Which layout is more I/O efficient for this query, and why?",o:["Column store, because only the required attributes are read","Column store, because writes need fewer disk accesses","Row store, because a column store cannot filter rows","Row store, because whole tuples are read together"],a:[0],e:"Column store sirf zaroori columns read karta hai."},
+{w:3,t:"In which type of NoSQL database is the entire document treated as a single, complete unit?",o:["Document store database","Graph database","Column store database","Key-value database"],a:[0]},
+{w:3,t:"Records can be stored in a database without any predefined data schema. Which feature of NoSQL databases is this?",o:["Distributed computing","Low cost","Horizontal scalability","Schema-less"],a:[3]},
+{w:3,t:"In one storage layout, data of a relation is written to disk tuple by tuple. In another, it is written to disk column by column. What are these layouts called, in that order?",o:["Row store and column store","Column store and row store","Document store and graph store","Key-value store and column store"],a:[0]},
+{w:3,t:"Select all statements that correctly describe why NoSQL databases suit Big Data storage. (No Partial Marking)",o:["They enforce a predefined schema on every record before it is stored.","Being schemaless, they make integrating data from different sources easier.","They support horizontal scaling on inexpensive commodity hardware.","They support structured, unstructured and semi-structured data."],a:[1,2,3],m:true,e:"A galat hai: NoSQL schemaless hota hai."},
+{w:3,t:"Select all statements that are correct about row stores and column stores. (No Partial Marking)",o:["Column stores suit read-mostly, read-intensive, large data repositories.","A column store needs to read only the data relevant to the query.","A row store makes it easy to add or modify a record.","A column store makes tuple writes cheaper than a row store does."],a:[0,1,2],m:true,e:"D galat: column store mein tuple write ke liye multiple accesses lagte hain."},
+{w:3,t:"In the two-ATM example, a partition occurs between the ATMs.\nChoosing consistency leaves the service unavailable; choosing availability lets withdrawal go through on one side.\n\nWhich two CAP choices do these scenarios represent, in that order?",o:["AP and then CP","CP and then AP","CA and then AP","CA and then CP"],a:[1],e:"Consistency + Partition tolerance = CP. Availability + Partition tolerance = AP."},
+{w:3,t:"Match each kind of NoSQL solution with the products given as examples.\n\nI. Key/value, the big hash table\nII. Column-based\nIII. Document-based\nIV. Graph-based\n\nA. Cassandra and HBase\nB. Neo4J\nC. Voldemort and Scalaris\nD. CouchDB",o:["I→A, II→C, III→D, IV→B","I→C, II→A, III→D, IV→B","I→C, II→A, III→B, IV→D","I→D, II→A, III→C, IV→B"],a:[1],e:"Key/value→Voldemort & Scalaris, Column→Cassandra & HBase, Document→CouchDB, Graph→Neo4J."},
+{w:3,t:"Match each entry of the row store and column store comparison with the statement that belongs to it.\n\nI. Row store, advantage\nII. Row store, disadvantage\nIII. Column store, advantage\nIV. Column store, disadvantage\n\nA. Only the relevant data needs to be read\nB. Tuple writes require multiple accesses\nC. Adding or modifying a record is easy\nD. Unnecessary data might be read",o:["I→C, II→B, III→A, IV→D","I→C, II→D, III→A, IV→B","I→C, II→D, III→B, IV→A","I→D, II→C, III→A, IV→B"],a:[1],e:"Row: easy add/modify (adv), unnecessary data read (dis). Column: only relevant data (adv), tuple writes multiple accesses (dis)."},
+{w:3,t:"Match each term with the description given for it.\n\nI. Consistency\nII. Availability\nIII. Partition tolerance\nIV. Eventual consistency\n\nA. Any client making a request for data gets a response, even if one or more nodes are down.\nB. The cluster continues to work despite communication breakdowns between nodes.\nC. All clients see the same data at the same time, whichever node they connect to.\nD. If no new updates occur, all replicas eventually converge to the same value.",o:["I→C, II→D, III→A, IV→B","I→C, II→A, III→B, IV→D","I→D, II→A, III→C, IV→B","I→A, II→C, III→B, IV→D"],a:[1],e:"C→A→B→D ka pattern: Consistency→C, Availability→A, Partition tol.→B, Eventual→D."},
+
+/* WEEK 4 */
+{w:4,t:"A company has users with different attributes. Some users have Profile:phone, while others do not. Which HBase feature is most relevant?",o:["Schema flexibility","Region splitting","BlockCache","WAL"],a:[0],e:"HBase rows mein sab ke same column qualifiers hona zaroori nahi."},
+{w:4,t:"Which scenario best demonstrates HBase's horizontal scalability?",o:["Increasing the size of one RegionServer's memory","Adding more Column Qualifiers","Distributing Regions across multiple RegionServers","Increasing the number of timestamps for a cell"],a:[2]},
+{w:4,t:"A RegionServer contains which combination of components?",o:["WAL, BlockCache, MemStore, HFiles","HMaster, ZooKeeper, NameNode, WAL","MemStore, HMaster, ZooKeeper, NameNode","RowKey, ColumnFamily, HMaster, HDFS"],a:[0]},
+{w:4,t:"Which statements about MemStore and HFiles are correct?\n1. New writes are initially stored in MemStore.\n2. MemStore keeps recently written data in memory.\n3. Data is flushed from MemStore to HFiles.\n4. HFiles provide persistent storage.\n5. HFiles are used only for temporary storage.",o:["Only statements 1, 2 and 3 are correct","Only statements 1, 2, 3 and 4 are correct","All statements are correct","Only statements 1, 3 and 5 are correct"],a:[1],e:"Statement 5 galat hai: HFiles persistent storage hain."},
+{w:4,t:"Consider the HBase table:\nRow Key | Personal:name | Personal:city | Academic:dept\n101 | Rahul | Delhi | CSE\n102 | Priya | Mumbai | ECE\n103 | Amit | Delhi | CSE\n\nWhich correctly identifies the components of Personal:city for Row Key 101?",o:["Row Key = 101, Column Family = Personal, Column Qualifier = city","Row Key = city, Column Family = 101, Column Qualifier = Personal","Row Key = 101, Column Family = city, Column Qualifier = Personal","Row Key = Personal, Column Family = 101, Column Qualifier = city"],a:[0],e:"Format hai family:qualifier, yaani Personal (family) : city (qualifier)."},
+{w:4,t:"Replacing a JOIN.\nRelational tables contain SALES_ITEMS: Order 123 with Date = 2012-07-11, Status = SHIPPED, Total = 39.45; and ORDER_ITEMS for order 123: Item 83924893 → 10.00, Item 563344893 → 20.00, Item 343978893 → 9.45.\nThe HBase pattern stores an order and its items in the same row.\n\nWhich HBase row correctly stores order 123?",o:["Key 83924893 | data:order=123, data:price=10.00","Key 123 | data:date=2012-07-11 | items:83924893=10.00, while other items remain in ORDER_ITEMS and are joined at read time","Key 123 | data:date=2012-07-11, data:status=SHIPPED, data:total=39.45 | items:83924893=10.00, items:563344893=20.00, items:343978893=9.45","Key 123 | items:id1=39.45"],a:[2],e:"HBase design mein related data ek hi row mein rakhte hain, isse read-time JOIN hat jaata hai."},
+{w:4,t:"Assume a table initially has one Region: R1: RowKey A000 → Z999.\nAs the table grows, R1 becomes too large.\n\nWhich design best represents the result of Region splitting?",o:["R1: A000 → M999\nR2: N000 → Z999","R1: A000 → Z999","R1: A000 → Z999\nR2: A000 → Z999","R1: A000 → Z999\nR2: ColumnFamily1 → ColumnFamily2"],a:[0],e:"Region splitting RowKey ranges ke hisaab se hoti hai."},
+{w:4,t:"A very large HBase table is receiving continuous writes. Which statements are correct?\n1. Records are organized according to Row Key.\n2. The table can be divided into Regions based on Row Key ranges.\n3. Regions can be distributed across multiple RegionServers.\n4. New writes can first be placed in MemStore before being flushed to HFiles.\n5. Horizontal distribution prevents HBase from scaling across multiple machines.",o:["Only statements 2, 4 and 5 are correct","Only statements 1, 2 and 3 are correct","All statements are correct","Only statements 1, 2, 3 and 4 are correct"],a:[3],e:"Statement 5 galat hai: horizontal distribution se hi scaling hoti hai."},
+{w:4,t:"Folding a region into stores.\nThe table represents cells of one Region, where each timestamp is one stored version. A client runs get on row r6 and asks for all versions.\n\nHow many key-values come back, and from how many stores?",o:["3 key-values from 2 stores","1 key-value from 1 store","4 key-values from 2 stores","2 key-values from 1 store"],a:[0],fig:"Original mein region ka table tha, yahan nahi hai. Answer key ke hisaab se.",e:"Row r6 ke 3 versions aate hain, 2 column families (stores) se."},
+{w:4,t:"Online book store design.\nThe relational design has user, user_book_rating, and book.\nThe HBase design keeps: User row → ratings of books for that user; Book row → ratings by users for that book.\nInitially: User userid1 has rating:bookid1 = 5; Book bookid1 has rating:userid1 = 5.\n\nIf userid1 changes the rating of bookid1 from 5 to 3, which writes are required?",o:["Two puts: User table row userid1, rating:bookid1 = 3, and Book table row bookid1, rating:userid1 = 3","One put on the user_book_rating table","Delete row bookid1 and insert it again","One put: User table row userid1, rating:bookid1 = 3"],a:[0],e:"Rating dono query-oriented tables mein denormalized hai, isliye dono jagah update."},
+{w:4,t:"Starting state of the HBase cluster.\nTables:\nemp: column families = personal data (VERSIONS=1), professional data; Enabled\nraj_sales: column family info; Enabled\nraj_stock: column family details; Enabled\n\nTasks:\n1. Make the personal data column family of emp keep 5 versions of each cell.\n2. Remove the professional data column family from emp.\n3. Delete every table whose name starts with raj.\nAt the end, emp must be enabled and ready for use.\n\nWhich sequence completes the task without error?",o:["disable 'emp'\nalter 'emp', NAME => 'personal data', VERSIONS => 5\nalter 'emp', 'delete' => 'professional data'\nenable 'emp'\ndisable_all 'raj.*'\ndrop_all 'raj.*'","alter 'emp', NAME => 'personal data', VERSIONS => 5\nalter 'emp', 'delete' => 'professional data'\ndrop_all 'raj.*'","disable 'emp'\nalter 'emp', NAME => 'personal data', VERSIONS => 5\ndelete 'emp', 'professional data'\nenable 'emp'\ndrop_all 'raj.*'","disable 'emp'\nalter 'emp', NAME => 'personal data', VERSIONS => 5\nalter 'emp', 'delete' => 'professional data'\nenable 'emp'\ndeleteall 'raj.*'"],a:[0],e:"Flow: disable emp → alter versions → delete column family → enable emp → disable_all raj.* → drop_all raj.*. Table drop karne se pehle disable zaroori hai."},
+/* WEEK 5 */
+{w:5,t:"Which Cassandra component stores recent updates in memory before they are flushed to disk?",o:["Memtable","Commit log","SSTable","Bloom filter"],a:[0],e:"Write → Commit Log + Memtable → flush → SSTable."},
+{w:5,t:"A Cassandra node temporarily becomes unreachable. The administrator observes that other nodes begin marking it as suspicious.\nWhich mechanisms primarily provide information used to estimate whether the node may have failed?",o:["CQL indexes and the commit-log synchronization policy","Bloom filters and the clustering-column comparator","Gossip heartbeats and the phi accrual failure detector","SSTable compaction and the partition-key encoder"],a:[2],e:"Gossip + phi accrual = failure detection."},
+{w:5,t:"Which Redis data structure stores unique members without guaranteeing their iteration order?",o:["Set","List","Hash","String"],a:[0],e:"Set = unique, unordered."},
+{w:5,t:"What type of database system is Redis primarily described as?",o:["Relational database management system","In-memory data-structure server","Distributed column-family database","Disk-based document storage system"],a:[1]},
+{w:5,t:"Which type of NoSQL database is Apache Cassandra?",o:["Wide-column database","Relational SQL database","Document-oriented database","Graph-oriented database"],a:[0]},
+{w:5,t:"A CQL command is executed twice with the same full primary key and ordinary INSERT semantics. What is the expected logical row count for that key?",o:["One row, since the second INSERT addresses the same row","An error, because Cassandra forbids all repeated keys","Zero rows, because duplicate INSERTs cancel each other","Two rows, since Cassandra appends every INSERT"],a:[0],e:"Cassandra INSERT same primary key pe upsert jaisa behave karta hai."},
+{w:5,t:"An engineer investigates Cassandra's read path. Some recent values are in memtables, while older values are stored in SSTables.\nWhich statements are correct? Select all that apply. (No Partial Marking)",o:["Bloom filters can help avoid examining files that lack a requested entry.","A positive Bloom filter result guarantees that the requested entry exists.","A read may need to combine data from memtables and SSTables.","Tombstones must be considered to prevent deleted values from reappearing."],a:[0,2,3],m:true,e:"B galat: Bloom filter mein false positives possible hain."},
+{w:5,t:"A Cassandra cluster uses a simplified token ring:\nNode A: token boundary 0\nNode B: 25\nNode C: 50\nNode D: 75\n\nEach node owns the interval immediately preceding its token, excluding the previous boundary and including its own. The ring wraps around at 100.\n\nA partition key produces token 63. Assume replication factor RF = 1. Which node owns this partition?",o:["Node A, because its interval begins at zero.","Node B, because it owns the nearest lower token.","Node D, because its interval contains token 63.","Node C, because token 63 follows boundary 50."],a:[2],e:"Node C owns (25, 50], Node D owns (50, 75]. 63 ∈ (50, 75] → Node D."},
+{w:5,t:"A Redis cache stores a post under key cache:post:001 using:\nSET ... EX 60\n\nThe application then executes an ordinary SET on the same key, with a new value but without EX or KEEPTTL. No other client modifies the key.\n\nWhat happens to the expiration setting?",o:["The second SET removes the expiration, so the key has no TTL by default.","The original 60-second expiration remains unchanged after the second SET.","The second SET deletes the key immediately because EX is omitted.","The expiration automatically restarts at 60 seconds after the second SET."],a:[0],e:"Ordinary SET value replace karta hai aur purana TTL clear kar deta hai (jab tak KEEPTTL na ho)."},
+{w:5,t:"Match each Redis data structure in Column I to the dashboard requirement in Column II.\n\nColumn I\nI. List\nII. Set\nIII. Hash\nIV. Sorted set\n\nColumn II\nA. Keep unique platform names\nB. Rank posts by engagement\nC. Store named author/like fields\nD. Preserve recent IDs in order",o:["I→B, II→A, III→C, IV→D","I→D, II→C, III→A, IV→B","I→D, II→A, III→C, IV→B","I→A, II→D, III→B, IV→C"],a:[2],e:"List→ordered recent IDs, Set→unique, Hash→named fields, Sorted set→ranking."},
+{w:5,t:"A cache-aside lookup finds no entry in Redis while the Cassandra source contains the post. What should the application do next?",o:["Read Cassandra, populate Redis with a TTL, then return the row","Return an empty record and wait for automatic database replication","Delete the source row and report that the post is absent","Create a new Cassandra keyspace for the missing cache entry"],a:[0],e:"Cache-aside: Redis check → miss → Cassandra read → Redis mein daalo (TTL ke saath) → return."},
+
+/* WEEK 6 */
+{w:6,t:"Which of the following statements about labels on nodes is correct?",o:["A label cannot be added or removed once the node has been created","A node can carry zero, one or several labels, such as Person and Student","A node must carry at least one label before it can be stored in the graph","A label is attached to a relationship so that the connection has meaning"],a:[1]},
+{w:6,t:"When a MATCH clause finds the same pattern several times in the graph, what does it produce?",o:["A single row that holds a list of every match found","One row only, because MATCH stops at the first match","A new subgraph that is stored under a temporary name","A stream of rows, with the variables bound in each row"],a:[3]},
+{w:6,t:"Which of the following statements about the CREATE clause is correct?",o:["It can create only nodes, because relationships need MERGE","It first checks whether the pattern already exists and skips it if it does","It fails with an error if a similar node is already in the graph","It creates the specified pattern without first checking whether it already exists"],a:[3],e:"CREATE ≠ MERGE. CREATE seedha bana deta hai, MERGE pehle match check karta hai."},
+{w:6,t:"A Person node has no outgoing KNOWS relationship. The query is:\nMATCH (p:Person)\nOPTIONAL MATCH (p)-[:KNOWS]->(f)\nRETURN p.name, f.name\n\nWhat is returned for this person?",o:["A row with the person's name and an empty string for f.name","A query error, because the variable f is never bound to anything","No row at all, because the optional pattern found no match","A row with the person's name and null for f.name"],a:[3],e:"OPTIONAL MATCH ≈ LEFT OUTER JOIN, unmatched variable = null."},
+{w:6,t:"Which of the following statements about Cypher is correct?",o:["It is a relational dialect that describes relationships through chains of JOINs","It is a general-purpose language used for building the drivers that talk to Neo4j","It is a procedural language in which each traversal step must be coded by hand","It is a declarative language whose syntax resembles the graph structure it describes"],a:[3]},
+{w:6,t:"The graph contains only one relationship:\n(:Person {name:'Alice'})-[:KNOWS]->(:Person {name:'Bob'})\n\nWhich query returns the name Alice?",o:["MATCH (p:Person)-[:KNOWS]->(:Person {name:'Alice'})\nRETURN p.name","MATCH (p:Person)-[:KNOWS]->(:Person {name:'Bob'})\nRETURN p.name","MATCH (p:Person)<-[:KNOWS]-(:Person {name:'Bob'})\nRETURN p.name","MATCH (p:Person)<-[:KNOWS]-(:Person {name:'Alice'})\nRETURN p.name"],a:[1],e:"Alice → KNOWS → Bob. Destination Bob ho to p = Alice."},
+{w:6,t:"Consider the following query:\nMATCH (u:User)-[r:RATED]->(m:Movie)\nWITH u, avg(r.rating) AS avgRating\nWHERE avgRating >= 4.0\nRETURN u.name, avgRating\n\nWhat does this query return?",o:["Each user together with every individual rating of 4.0 or higher","Each movie whose average rating across users is at least 4.0, with that average","Each user whose average rating is at least 4.0, along with that average","Every movie that at least one user has rated 4.0 or higher"],a:[2],e:"Aggregation u ke hisaab se group hoti hai. (Original text mein relationship variable r likha nahi tha, maine [r:RATED] kiya hai.)"},
+{w:6,t:"Consider the following statements about graph modelling pitfalls:\nStatement I: A supernode is an extremely high-degree node that can create expensive traversals and become a performance bottleneck.\nStatement II: An unconnected graph is harmless, because traversal can still answer relationship-based questions.\nStatement III: Using display names as node identity is a common mistake; stable identifiers with constraints are preferred.\n\nWhich is correct?",o:["Only Statement III is correct","Statements I and II are correct","Statements I and III are correct","Statements II and III are correct"],a:[2],e:"II galat: disconnected parts ke beech relationship path nahi hota."},
+{w:6,t:"Consider the query:\nMERGE (p:Person {email: 'a@x.org'})\nON CREATE SET p.status = 'new'\nON MATCH SET p.status = 'seen'\nRETURN p\n\nStatement I: If no Person with that email exists, one is created and its status is set to new.\nStatement II: If a Person with that email exists, a second node is created and its status is set to seen.\nStatement III: If a Person with that email exists, no new node is created and its status is set to seen.",o:["Only Statement III is correct","Statements I and III are correct","Statements I and II are correct","Statements I, II and III are correct"],a:[1],e:"MERGE: nahi mila → create (ON CREATE). Mila → reuse (ON MATCH)."},
+{w:6,t:"Akash rated movies M1 and M2 with 5 and has not rated movie R.\nActor X acted in M1, M2 and R.\nActor Y acted in M1 and R.\nNo other movies or actors are involved.\n\nThe recommendation query is run. What evidence value is returned for movie R?",o:["evidence = 2","evidence = 3","evidence = 4","evidence = 5"],a:[1],fig:"Original mein recommendation query ki image thi, yahan nahi hai. Answer key ke hisaab se.",e:"Paths: M1→X→R, M1→Y→R, M2→X→R = 3."},
+{w:6,t:"The movie data is:\n- Dune was rated by Ashish (5), Bunty (4), Kartik (3)\n- Arrival was rated by Ashish (4), Bunty (3)\n- Tenet was rated by Kartik (5)\n\nQuery:\nMATCH (m:Movie)<-[r:RATED]-(u:User)\nRETURN m.title, count(r) AS ratings, avg(r.rating) AS score\nORDER BY score DESC\nLIMIT 2\n\nWhat is returned?",o:["Tenet (1 rating, 5.0), then Dune (3 ratings, 4.0)","Dune (3 ratings, score 12), then Arrival (2 ratings, score 7)","Tenet (1 rating, 5.0), then Arrival (2 ratings, 3.5)","Dune (3 ratings, 4.0), then Arrival (2 ratings, 3.5)"],a:[0],e:"Tenet 5.0, Dune (5+4+3)/3 = 4.0, Arrival (4+3)/2 = 3.5. Descending + LIMIT 2 → Tenet, Dune."},
+
+/* WEEK 7 */
+{w:7,t:"In an HDFS cluster without NameNode high availability, the NameNode becomes unavailable. All DataNodes retain their blocks, and a Secondary NameNode exists. A new client has no cached block locations. Which conclusion is justified?",o:["Every stored block is immediately deleted because its metadata service is unreachable.","The DataNodes elect one of their members to become the new NameNode.","The Secondary NameNode automatically takes over and serves all namespace requests.","The data bytes may remain intact, but normal new file opens are blocked until the metadata service is restored."],a:[3],e:"Secondary NameNode ≠ automatic standby NameNode."},
+{w:7,t:"A MapReduce application has started its ApplicationMaster. It now needs resources to run map tasks on worker machines. Which sequence correctly describes how the tasks are launched?",o:["The ApplicationMaster requests containers from the ResourceManager, then contacts the relevant NodeManagers to launch tasks in allocated containers.","The ResourceManager requests containers from the ApplicationMaster, then asks DataNodes to launch the tasks.","The ApplicationMaster requests containers from the NameNode, then launches tasks through the ResourceManager.","The NodeManagers allocate cluster-wide resources, then ask the ResourceManager to execute the tasks."],a:[0],e:"ApplicationMaster → ResourceManager (containers) → NodeManager launch karta hai."},
+{w:7,t:"A MapReduce job calculates total revenue for each product using three mappers. For book:\nMapper 1: (book, 200), (book, 300)\nMapper 2: (book, 100), (book, 400), (book, 500)\nMapper 3: (book, 600)\n\nA sum combiner runs once on each mapper's output before shuffle. How many book key-value pairs enter the shuffle, and what final total does the reducer produce?",o:["3 pairs; ₹700","1 pair; ₹2,100","3 pairs; ₹2,100","6 pairs; ₹2,100"],a:[2],e:"Combiner: (book,500), (book,1000), (book,600) → 3 pairs. Total = 2100."},
+{w:7,t:"In one MongoDB collection, the field age holds 21 in one document and \"twenty-one\" in another. Which is correct?",o:["Valid only if the database allows it","Invalid, because field types must match across documents","Valid, because field types can differ across documents","Invalid, because it causes a schema error"],a:[2],e:"Jab tak validation enforce na ho, MongoDB mein types alag ho sakte hain."},
+{w:7,t:"Two documents in the same collection have different fields. What does this indicate?",o:["One document must be deleted","The collection is corrupted","Collections do not enforce a fixed schema","The documents belong to different databases"],a:[2]},
+{w:7,t:"A revenue job groups purchases by product. One product accounts for 90% of the records. Most reducers finish quickly, but the reducer handling that product takes much longer. The job uses the standard HashPartitioner.\n\nWhich change directly distributes this product's aggregation across reducers while preserving its final total?",o:["First aggregate by (product, salt) across reducers, then aggregate the partial sums by product.","Increase the reducer count while keeping the product key unchanged.","Sort the purchase amounts within the existing reducer partition.","Increase HDFS replication while keeping processing logic unchanged."],a:[0],e:"Hot key / data skew ka solution: salting. (product, salt) alag reducers mein, phir partial sums combine."},
+{w:7,t:"A MapReduce job must calculate total revenue for each product across purchases from every store. Each input record contains: store_id, product, amount.\n\nWhich mapper output directly supports this calculation with ordinary key-based grouping?",o:["Emit (order_id, amount)","Emit (product, amount)","Emit (store_id, amount)","Emit (amount, product)"],a:[1],e:"MapReduce key ke hisaab se group karta hai, to key = product."},
+{w:7,t:"A user runs the following commands on a fresh MongoDB server and does not insert any data:\nuse mydb\ndb\nshow dbs\n\nSelect all statements that are correct. (No Partial Marking)",o:["mydb is not yet stored on disk.","mydb will appear in show dbs once a document is inserted.","use mydb creates mydb immediately.","show dbs lists mydb.","db returns mydb."],a:[0,1,4],m:true,e:"use mydb sirf select karta hai. Data insert hone ke baad hi DB banta hai aur show dbs mein aata hai."},
+{w:7,t:"A client receives valid block locations from the NameNode and begins reading a large HDFS file. Which path normally carries the file's payload bytes?",o:["NameNode directly to client from its namespace image","DataNode to NameNode to client","DataNode directly to the client","DataNode to Secondary NameNode to client"],a:[2],e:"NameNode = metadata / block locations. DataNode = actual data."},
+{w:7,t:"Two mappers emit the following pairs:\nMapper 1: (book, 500), (phone, 12000)\nMapper 2: (book, 700), (phone, 15000)\n\nAfter shuffle, sort and grouping, what input should the reducer receive for book, before any summation occurs?",o:["(book, [500]), because each key can receive values from only one mapper","(book, 1200), because shuffle automatically adds matching values","(book, [500, 700]), with no guaranteed order between the values","(book, [500, 700, 12000, 15000]), because grouping combines all mapper output"],a:[2],e:"Shuffle same key ko group karta hai, sum nahi karta."},
+{w:7,t:"Match each MongoDB replication term with its description. One description is extra.\n\nTerms\nI. Primary\nII. Automatic failover\nIII. Automatic recovery\nIV. --replSet\nV. rs.status()\n\nDescriptions\nA. Restarted node rejoins as a secondary\nB. Checks the health of the replica set\nC. The only node that accepts client writes\nD. Distributes data across multiple machines\nE. A new primary is elected without manual work\nF. Names the replica set when starting mongod",o:["I→E, II→C, III→A, IV→F, V→D","I→C, II→E, III→A, IV→D, V→B","I→C, II→E, III→A, IV→F, V→B","I→C, II→A, III→E, IV→F, V→B"],a:[2],e:"D extra hai: data distribute karna sharding hota hai, replica set nahi."},
+
+/* WEEK 8 */
+{w:8,t:"What is the purpose of a combiner function in a map-reduce job?",o:["To partly merge each key's values before they leave the map task","To choose which reduce task each key is sent to","To join two aggregates so that map can look across orders","To merge the output files of all reduce tasks into one sorted file"],a:[0],e:"Combiner = local mini-reducer before shuffle, network traffic kam karta hai."},
+{w:8,t:"In the word count job, map emits (w, 1) for every word in a document.\nInput:\ndoc1: \"data on the data\"\ndoc2: \"the data and the data\"\n\nWhich pair for the word data appears in the final output?",o:["(data, 4)","(data, 2)","(data, [2, 2])","(data, [1, 1, 1, 1])"],a:[0],e:"doc1 mein 2 + doc2 mein 2 = 4."},
+{w:8,t:"Orders are chosen as the aggregate, and the orders are sharded across many machines. Consider the statements:\n\nStatement I: The data is too large to move to a single machine, so the computation is sent to the machines that hold the data.\nStatement II: Computing the total revenue of each product needs records from every machine, since this query does not fit the order aggregate.\nStatement III: Aggregate-oriented databases and map-reduce work well together, because each aggregate is stored whole on one node.\n\nWhich is correct?",o:["Only Statement I is correct","Statements II and III are correct","Statements I, II and III are correct","Statements I and II are correct"],a:[3],e:"III is context mein galat hai: product revenue cross-aggregate calculation hai, kai nodes ka data combine karna padta hai."},
+{w:8,t:"Where is the intermediate output of a map task stored?",o:["In the distributed file system, as one file per reduce task","On the local disk of the worker that ran the map task","In the distributed file system, as one file per map task","On the local disk of the worker that will run the reduce task"],a:[1],e:"Map intermediate output → local disk. Final reduce output → distributed file system."},
+{w:8,t:"Near the end of a job, one slow machine is holding up the last few tasks. What is such a machine called, and what does the master do about it?",o:["A straggler; the master divides its remaining work into smaller tasks","A failed worker; the master divides its remaining work into smaller tasks","A straggler; the master starts backup copies of the tasks still running","A failed worker; the master starts backup copies of the tasks still running"],a:[2],e:"Straggler + backup / speculative execution."},
+{w:8,t:"Consider the following statements about a worker failure:\nStatement I: The completed map tasks of the failed worker are run again on other workers.\nStatement II: The completed reduce tasks of the failed worker are run again on other workers.\nStatement III: Any task still in progress on the failed worker is rescheduled on another worker.\n\nWhich is correct?",o:["Statements II and III are correct","Only Statement I is correct","Statements I and II are correct","Statements I and III are correct"],a:[3],e:"Completed map output failed worker ki local disk pe tha, isliye rerun. Completed reduce output DFS mein hai, rerun nahi. In-progress tasks reschedule hote hain."},
+{w:8,t:"Consider the following statements about the shuffle and the reduce tasks:\nStatement I: A reduce task can begin reducing before every map task has finished.\nStatement II: A reduce task can start copying its data from a map task as soon as that map task completes.\nStatement III: Values reach reduce as an iterator rather than a list, since there may be more of them than fit in memory.\n\nWhich is correct?",o:["Only Statement I is correct","Statements I and II are correct","Statements II and III are correct","Only Statement III is correct"],a:[2],e:"Copying/shuffle jaldi shuru ho sakta hai, par actual reduction tab tak ruki rehti hai jab tak saare map outputs na aa jaayein."},
+{w:8,t:"Select all statements that are correct about locality and task granularity. (No Partial Marking)",o:["M and R are kept close to the number of workers to reduce scheduling overhead.","The master tries to place a map task on a machine that holds a replica of its input split.","If no machine with a replica is free, the master tries a machine on the same network switch.","Splitting the work into many small tasks lets a faster worker take on more tasks."],a:[1,2,3],m:true,e:"A galat: M aur R workers se kaafi zyada rakhte hain, isse load balancing behtar hoti hai."},
+{w:8,t:"Match each pattern with what its reduce function does.\n\nPattern\nI. Distributed grep\nII. Count of URL access frequency\nIII. Inverted index\nIV. Reverse web-link graph\n\nReduce function\nA. Emits the sorted list of distinct values for its key\nB. Emits the list of all values for its key\nC. Copies each pair to the output unchanged\nD. Adds up the values for its key, so it is combinable",o:["I→D, II→C, III→B, IV→A","I→C, II→D, III→B, IV→A","I→D, II→C, III→A, IV→B","I→C, II→D, III→A, IV→B"],a:[3],e:"Grep→copy unchanged, URL frequency→add up, Inverted index→sorted distinct list, Reverse web-link→list of all values."},
+{w:8,t:"Match each term with the description given for it.\n\nTerm\nI. Input split\nII. Materialized view\nIII. Counter\nIV. Skipping bad records\n\nDescription\nA. Computed in advance and stored, for data that is read often\nB. Used when a bug that cannot be fixed makes user code fail on the same input more than once\nC. Reported by user code from map or reduce, then combined by the master, which ignores tasks that ran twice\nD. Roughly one block of the distributed file system, processed by one map task",o:["I→B, II→A, III→C, IV→D","I→D, II→C, III→A, IV→B","I→B, II→C, III→A, IV→D","I→D, II→A, III→C, IV→B"],a:[3],e:"Input split→D, Materialized view→A, Counter→C, Skipping bad records→B."},
+{w:8,t:"A two-stage job compares the quantity of each product sold in each month of 2011 with the same month of 2010.\nOrders:\n- Order 1001, Nov 2011 → 2 units of P27\n- Order 1002, Nov 2011 → 5 units of P27\n- Order 1003, Nov 2010 → 1 unit of P27\n\nMatch each step with a record it emits.\n\nSteps\nI. Stage one map\nII. Stage one reduce\nIII. Stage two map\nIV. Stage two reduce\n\nRecords\nA. {P27, Nov}: current 7, prior 0\nB. {P27, Nov 2011}: quantity 2\nC. {P27, Nov}: current 7, prior 1, change +600%\nD. {P27, Nov 2011}: quantity 7",o:["I→B, II→D, III→C, IV→A","I→D, II→B, III→A, IV→C","I→D, II→B, III→C, IV→A","I→B, II→D, III→A, IV→C"],a:[3],e:"Stage1 map: single order qty (2). Stage1 reduce: 2+5 = 7. Stage2 map: current/prior structure. Stage2 reduce: change = (7−1)/1 × 100 = +600%."},
+
+/* WEEK 9 */
+{w:9,t:"A machine-learning job makes 20 passes over the same 500 GB dataset. Why does Spark usually finish this job much faster than Hadoop MapReduce?",o:["Spark compresses the 500 GB dataset, so each of the 20 passes reads much less data from disk.","Spark can keep the data in memory between passes instead of reading it again from disk.","Spark stores extra replicas of the dataset, so each pass can read from many more disks at once.","Spark runs all 20 passes on the driver, so the data never has to move across the network."],a:[1],e:"Spark ka major advantage = in-memory processing, khaaskar iterative ML mein."},
+{w:9,t:"A job produces an RDD called results that holds about 2 TB of data. The developer calls results.collect() to save the output. What is the main risk, and what is the better choice?",o:["collect() shows only the first 20 rows; use show() instead to print every row of the result.","collect() writes one HDFS file per partition and creates too many small files; use count().","collect() pulls all 2 TB to the driver, which may run out of memory; use saveAsTextFile().","collect() makes every executor run the whole job twice; call cache() before calling collect()."],a:[2],e:"collect() poora RDD driver pe laata hai. Bade data pe dangerous."},
+{w:9,t:"Consider the following PySpark code. What value does the last line return?\nrdd = sc.parallelize([1, 2, 3, 3])\nother = sc.parallelize([3, 4, 5])\nrdd.union(other).count()",o:["7","5","4","6"],a:[0],e:"union() duplicates remove nahi karta. 4 + 3 = 7."},
+{w:9,t:"Which of the following calls on a pair RDD returns a new RDD instead of sending a result back to the driver?",o:["reduce(lambda x, y: x + y)","countByValue()","reduceByKey(lambda x, y: x + y)","foreach(lambda x: counter.add(1))"],a:[2],e:"reduceByKey = transformation (new RDD). reduce, countByValue, foreach = actions."},
+{w:9,t:"Consider the following PySpark code. What are the values of a and b?\nlines = sc.parallelize([\"to be\", \"or not to be\"])\na = lines.map(lambda l: l.split(\" \")).count()\nb = lines.flatMap(lambda l: l.split(\" \")).count()",o:["a = 6, b = 2","a = 2, b = 6","a = 6, b = 6","a = 2, b = 2"],a:[1],e:"map: 2 elements (do lists). flatMap: to, be, or, not, to, be = 6 elements."},
+{w:9,t:"Consider the following statements about shared variables:\nStatement I: A broadcast variable sends a read-only value once to each executor, instead of with every task.\nStatement II: Only the driver can read the final value of an accumulator; tasks can only add to it.\nStatement III: An accumulator is a good way to keep a running average, with each task overwriting the value.\n\nWhich is correct?",o:["Only Statement I is correct","Statements I and II are correct","Statements I and III are correct","Statements I, II and III are correct"],a:[1],e:"III galat: accumulator associative additions/counters ke liye hai, overwrite ke liye nahi."},
+{w:9,t:"Consider the following statements about RDDs and fault tolerance:\nStatement I: If an executor is lost, Spark rebuilds only the lost partitions by replaying the steps recorded in the lineage.\nStatement II: Spark keeps three copies of every RDD partition, so lost data can be copied back from another executor.\nStatement III: filter creates a new RDD and leaves its parent RDD unchanged.\n\nWhich is correct?",o:["Statements II and III are correct","Statements I and III are correct","Statements I and II are correct","Only Statement I is correct"],a:[1],e:"Fault tolerance lineage se aati hai, automatically 3 copies se nahi."},
+{w:9,t:"Consider the following PySpark code. Which pairs does the last line return, in any order?\npairs = sc.parallelize([(\"a\", 1), (\"b\", 2), (\"a\", 3), (\"c\", 5)])\npairs.reduceByKey(lambda x, y: x + y).collect()",o:["[(\"a\",3), (\"b\",2), (\"c\",5)]","[(\"a\",2), (\"b\",1), (\"c\",1)]","[(\"a\",4), (\"b\",2), (\"c\",5)]","A result keeping the two \"a\" values separately"],a:[2],e:"a: 1 + 3 = 4."},
+{w:9,t:"Consider the following PySpark code. Which pairs does the last line return, in any order?\norders = sc.parallelize([(\"c1\", 250), (\"c2\", 100), (\"c1\", 400)])\nnames = sc.parallelize([(\"c1\", \"Asha\"), (\"c3\", \"Ravi\")])\norders.join(names).collect()",o:["[(\"c1\",(250,\"Asha\")), (\"c1\",(400,\"Asha\"))]","[(\"c1\",(650,\"Asha\"))]","Includes (\"c3\", ..., \"Ravi\") even though c3 has no order","Includes unmatched c2 and c3 using None"],a:[0],e:"join() inner join hai. Sirf common key c1, aur uski dono values Asha ke saath join hoti hain."},
+{w:9,t:"A word count starts from:\nlines = sc.parallelize([\"to be\", \"or not to be\"])\nEach step is applied to the output of the step before it.\n\nMatch each step with a record or value it produces.\n\nSteps\nI. flatMap(lambda l: l.split(\" \"))\nII. map(lambda w: (w,1))\nIII. reduceByKey(lambda x,y: x+y)\nIV. filter(lambda kv: kv[1] == 1).count()\n\nRecord/value\nA. (\"to\", 2)\nB. \"not\"\nC. 2\nD. (\"be\", 1)",o:["I→B, II→D, III→A, IV→C","I→B, II→D, III→C, IV→A","I→C, II→D, III→A, IV→B","I→B, II→A, III→D, IV→C"],a:[0],e:"flatMap → \"not\". map → (\"be\",1). reduceByKey → (\"to\",2). Count 1 wale words: or, not → count = 2."},
+{w:9,t:"Consider the following PySpark code. Which pairs does the last line return, in any order?\nsales = sc.parallelize([(\"pen\", 10), (\"book\", 200), (\"pen\", 20), (\"bag\", 50)])\nstock = sc.parallelize([(\"pen\", 5), (\"book\", 1)])\ntotals = sales.reduceByKey(lambda x, y: x + y)\ntotals.leftOuterJoin(stock).collect()",o:["[(\"pen\",(30,5)), (\"book\",(200,1))]","[(\"pen\",(10,5)), (\"pen\",(20,5)), (\"book\",(200,1)), (\"bag\",(50,None))]","[(\"pen\",35), (\"book\",201), (\"bag\",50)]","[(\"pen\",(30,5)), (\"book\",(200,1)), (\"bag\",(50,None))]"],a:[3],e:"reduceByKey: pen 30, book 200, bag 50. leftOuterJoin left ke saare keys rakhta hai, bag ka stock nahi to None."},
+/* WEEK 10 */
+{w:10,t:"A dashboard needs changing per-region revenue totals after every micro-batch. It should emit only groups changed by that batch. Which output mode best matches the requirement?",o:["Update mode for changed aggregate result rows","Append mode for newly finalized result rows","Available-now trigger for existing source rows","Complete mode for every current result row"],a:[0],e:"Update → sirf changed rows. Complete → poori result table. Append → sirf newly finalized rows."},
+{w:10,t:"Consider these statements about event time and processing time.\nStatement I: Event time describes when the event occurred.\nStatement II: Processing time describes when Spark handles an event.\nStatement III: Late delivery always changes the event timestamp.\n\nWhich option identifies every correct statement?",o:["Only Statements I and III are correct","Only Statements I and II are correct","Only Statements II and III are correct","All three statements are correct"],a:[1],e:"Late arrival se original event time nahi badalta, isliye III galat."},
+{w:10,t:"In traditional Spark Streaming, which statement best describes the relationship between a DStream and RDDs?",o:["A DStream represents successive RDD batches","An RDD tracks several independent DStreams","An RDD stores a continuously growing table","A DStream contains one permanent RDD"],a:[0],e:"DStream = time ke saath RDDs ki sequence."},
+{w:10,t:"A query groups word events and maintains counts that change whenever more words arrive. Which output mode emits only changed result rows after a trigger?",o:["Append mode emits only finalized new rows","Complete mode emits every stored result row","Update mode emits only modified result rows","Available-now trigger emits currently available rows"],a:[2],e:"Update mode = sirf modified rows."},
+{w:10,t:"A sliding window lasts 10 minutes and advances every 5 minutes.\nAligned windows include:\n[10:00, 10:10)\n[10:05, 10:15)\n[10:10, 10:20)\nHow many contain an event at 10:07?",o:["Exactly one window","Exactly two windows","Exactly three windows","Exactly four windows"],a:[1],e:"10:07 → [10:00,10:10) aur [10:05,10:15) mein hai. [10:10,10:20) mein nahi."},
+{w:10,t:"A team has a legacy application using DStreams. Match each item in Column I with its representation or operation in Column II.\n\nColumn I\nI. DStream\nII. RDD\nIII. flatMap\nIV. Micro-batch\n\nColumn II\nA. Data for a specific interval\nB. Transforms each batch's records\nC. Sequence of RDD batches\nD. Distributed batch dataset",o:["I→C, II→D, III→B, IV→A","I→D, II→C, III→B, IV→A","I→C, II→A, III→D, IV→B","I→B, II→D, III→A, IV→C"],a:[0],e:"DStream→Sequence of RDD batches, RDD→Distributed batch dataset, flatMap→Transforms each batch's records, Micro-batch→Data for a specific interval."},
+{w:10,t:"Spark uses ten-minute sliding windows starting every five minutes. For an event at 10:07, how many windows with starts aligned to five-minute boundaries contain that event?",o:["One matching window","Two matching windows","Three matching windows","Four matching windows"],a:[1],e:"10:00→10:10 aur 10:05→10:15, total 2."},
+{w:10,t:"Consider these statements about micro-batch triggers.\nStatement I: A processing-time interval specifies the desired recurring cadence.\nStatement II: A slow micro-batch can delay a subsequent scheduled batch.\nStatement III: Available-now continuously runs after current data is consumed.\nStatement IV: Default triggering attempts a new micro-batch as soon as practical.\n\nWhich combination is correct?",o:["Statements I, II and IV only","Statements I, II and III only","Statements II, III and IV only","Statements I, III and IV only"],a:[0],e:"III galat: Available-now abhi available data process karke ruk jaata hai."},
+{w:10,t:"A Spark Structured Streaming query writes transactions to an external database. After failure, a micro-batch may be replayed.\nConsider these approaches:\nI. Use business-event identifiers to make database writes idempotent.\nII. Use a suitable transactional commit protocol at the sink.\nIII. Assume retried Spark tasks cannot repeat external writes.\nIV. Rely only on source offsets and checkpoints to prevent duplicate database writes.\n\nWhich combination directly prevents duplicate business effects?",o:["Approaches II and IV only","Approaches I and II only","Approaches I and IV only","Approaches II and III only"],a:[1],e:"Checkpointing akela exactly-once external side effects nahi deta. Idempotent writes + transactional sink chahiye."},
+{w:10,t:"Match each operation with the state it may need across micro-batches.\n\nStreaming operation\nI. Filter\nII. Running count by key\nIII. Deduplication by ID\nIV. Stream-stream join\n\nState requirement\nA. Remember candidate matches\nB. No cross-batch operator state\nC. Remember observed identifiers\nD. Maintain per-key aggregates",o:["I→B, II→D, III→C, IV→A","I→A, II→C, III→B, IV→D","I→C, II→A, III→D, IV→B","I→D, II→B, III→A, IV→C"],a:[0],e:"Filter→no state, Running count→per-key aggregates, Dedup→observed IDs, Stream-stream join→candidate matches."},
+{w:10,t:"Match each situation to the most relevant streaming concern.\n\nStreaming situation\nI. An offline sensor uploads old readings\nII. The count of active keys keeps rising\nIII. A driver restarts after failure\nIV. Incoming records exceed processing capacity\n\nPrimary concern\nA. Backlog and throughput\nB. Watermark and lateness\nC. State growth and retention\nD. Checkpoint recovery",o:["I→D, II→A, III→C, IV→B","I→C, II→B, III→A, IV→D","I→B, II→C, III→D, IV→A","I→A, II→D, III→B, IV→C"],a:[2],e:"Old readings→Watermark/lateness, Rising keys→State growth, Driver restart→Checkpoint recovery, Input > processing→Backlog."}
+];
+
+var PWEEKS={1:"Photonics, Internet & AI Hardware",2:"Waves, Intensity, Phase & Polarization",3:"Reflection, Absorption, Scattering",4:"Interference, Diffraction, Filters, Lenses",6:"Detectors & Receivers",7:"Optical Fibre Links",8:"Data Centres & Interconnects",9:"Optical Computing"};
+var PQ=[
+/* P WEEK 1 */
+{w:1,t:"In “The Three Walls of Electronic AI Hardware”, why did power per unit chip area stop falling for free once supply voltage dropped below about one volt?",o:["Manufacturers voluntarily capped the clock speed just to help reduce production costs.","Below about one volt, leakage current in transistors blocks further reduction in power.","Copper interconnect bandwidth alone became the sole factor limiting overall chip power.","Transistor counts on flagship chips stopped increasing completely once that year arrived."],a:[1],e:"Below ~1 V leakage current rukawat banta hai."},
+{w:1,t:"The lecture “Why Light Carries Information So Well” explains why an optical carrier offers so much more room for data than a Wi-Fi radio carrier. What is the main reason given?",o:["Because its carrier frequency is roughly 40,000 times higher, leaving far more room to modulate data.","Because light waves travel noticeably faster than radio waves once both are travelling inside a vacuum.","Because photons carry a small electric charge that ordinary radio waves simply do not carry.","Because optical fibres are physically much wider in diameter than the antennas used for radio."],a:[0],e:"Optical carrier frequency ~40,000x zyada."},
+{w:1,t:"In “Light and the Global Internet”, what physical effect allows a hair-thin optical fibre to guide light for hundreds of kilometres?",o:["Total internal reflection occurring at the boundary between the fibre’s core and cladding layers.","Repeated absorption and re-emission of light by the glass layer surrounding the core.","Magnetic confinement that keeps stray photons trapped tightly inside the centre of the core.","Continuous electrical amplification supplied at intervals along the fibre’s outer protective coating."],a:[0],e:"Total internal reflection."},
+{w:1,t:"According to “How AI Hardware Got Here”, which single operation dominates the computation performed inside a neural-network layer?",o:["The bitwise XOR operation, used mainly for parity and error checking.","The integer division operation, used when splitting data into training batches.","The multiply-accumulate operation, used repeatedly to compute each matrix-vector product.","The square-root operation, used to normalise gradients during backpropagation."],a:[2],e:"Multiply-accumulate (MAC)."},
+{w:1,t:"According to “What is Photonics?”, which statement correctly contrasts how electronics and photonics carry information?",o:["Electronics moves photons through glass, while photonics moves electrons through a vacuum.","Electronics moves electrons through metal, while photonics moves photons through glass, air, or silicon.","Electronics moves electrons through optical glass fibres, while photonics moves photons through ordinary copper wires.","Electronics and photonics both carry information by moving electrons, just through different insulating materials."],a:[1],e:"Electronics → electrons, Photonics → photons."},
+{w:1,t:"In “Light that Senses, Heals and Manufactures”, what does a photodiode’s electrical output signal actually consist of?",o:["The heat generated as absorbed photons dissipate energy on the sensor surface.","The tiny current formed by electrons that are freed when photons strike the silicon.","A magnetic field induced by the incoming stream of photons.","A shift in the refractive index of the glass surrounding the detector element."],a:[1],e:"Photons se free hue electrons ka tiny current."},
+{w:1,t:"Photonics became a named practical technology once a device first demonstrated by Maiman in 1960 using a ruby crystal made light controllable. What is the device?",s:["laser"],e:"Laser."},
+{w:1,t:"Google built a purpose-designed AI accelerator with tens of thousands of 8-bit MAC units in a systolic array, measured at 15–30× faster than contemporary CPUs/GPUs. What three-letter acronym names it?",s:["tpu"],e:"TPU (Tensor Processing Unit)."},
+{w:1,t:"A long-haul optical amplifier spaced roughly every 80 km boosts all wavelength channels optically. It is doped with which chemical element?",s:["erbium"],e:"EDFA = Erbium-Doped Fibre Amplifier. Question element puchh raha hai, to answer: erbium."},
+{w:1,t:"What technique allows hundreds of separate colours/data streams to travel through the same optical fibre simultaneously? A 2025 record used 915 such channels.",s:["wdm","wavelength division multiplexing","wavelength-division multiplexing"],e:"WDM = Wavelength-Division Multiplexing."},
+{w:1,t:"Inside a pluggable optical transceiver, which block serialises/deserialises the high-speed electrical data between the switch ASIC and the copper trace?",s:["serdes","serializer/deserializer","serializer deserializer"],e:"SerDes = Serializer/Deserializer."},
+{w:1,t:"Wall 2 introduces a performance model where achievable performance is limited by the minimum of peak arithmetic performance and (arithmetic intensity × memory bandwidth). What is this model called?",s:["roofline","roofline model"],e:"Roofline model."},
+
+/* P WEEK 2 */
+{w:2,t:"In “Phase, and What Happens When Waves Meet”, what does the lecture mean by the “coherence length” of a light source?",o:["The maximum distance any beam can travel before its intensity fully disappears to zero.","The distance over which a light source keeps a stable, predictable phase relationship before it randomizes.","The distance two mirrors must be kept apart to form a stable cavity inside a laser.","The physical length of the optical cable normally used to carry a coherent signal between two devices."],a:[1],e:"Jitni distance tak phase predictable rehta hai."},
+{w:2,t:"Why do optical engineers commonly express power ratios in decibels?",o:["International regulations require every optical power measurement to be reported logarithmically.","Decibels are the only unit that photodetectors can physically be calibrated to measure directly.","Optical powers span about twelve orders of magnitude, and a log scale turns multiplication into addition.","Ordinary linear watts cannot represent optical powers below one milliwatt."],a:[2],e:"~12 orders of magnitude, log scale mein multiplication = addition."},
+{w:2,t:"According to “Light Is an Electromagnetic Wave”, which two fields make up a light wave, and how are they oriented?",o:["An electric field and a magnetic field, oscillating perpendicular to each other and the travel direction.","A magnetic field and a pressure field, both oscillating only along the direction the wave travels.","An electric field and a sound field, each oscillating independently of the other one.","An electric field and a gravitational field, both oscillating in parallel with the direction of travel."],a:[0],e:"E aur B field, mutually perpendicular (aur direction of travel ke bhi perpendicular)."},
+{w:2,t:"When light passes from vacuum into glass, which properties change and which stay the same?",o:["Its frequency decreases, while its speed and wavelength both remain the same as in vacuum.","Its wavelength increases, while its speed and frequency both remain exactly the same.","Its speed and wavelength both decrease, while its frequency stays exactly the same.","Its speed increases, while its wavelength and frequency both stay the same."],a:[2],e:"Speed ↓, wavelength ↓, frequency unchanged."},
+{w:2,t:"Why are radio signals conventionally named by frequency while visible light is commonly named by wavelength?",o:["Radio waves have no measurable wavelength, while light has no measurable frequency.","Standards bodies arbitrarily chose different naming conventions.","The term frequency technically applies only to waves slower than visible light.","Electronics can count radio’s oscillations directly, but no electronics is fast enough to count light’s."],a:[3],e:"Electronics radio ke oscillations count kar sakta hai, light ke nahi."},
+{w:2,t:"At what wavelength does human eye sensitivity peak, and roughly how much of the electromagnetic spectrum’s decades does visible light cover?",o:["Near 380 nm in violet; visible covers almost all of the spectrum’s decades.","Near 555 nm in green; visible is only about 0.5% of the spectrum’s decades.","Near 650 nm in red; visible covers roughly half the spectrum’s decades.","Near 450 nm in blue; visible covers about 5% of the spectrum’s decades."],a:[1],e:"555 nm (green) aur ~0.5%."},
+{w:2,t:"The law stating I = I₀ cos²θ for light transmitted through a polarizer was first reported by É. L. ______. What surname is used for the law?",s:["malus","malus law","malus's law"],e:"Malus's law."},
+{w:2,t:"The quantity k measures radians of phase advanced per metre through space. What is its one-word name?",s:["wavenumber","wave number"],e:"Wavenumber."},
+{w:2,t:"A wave “counts” how many wave-cycles fit along a route. The lecture defines this as physical distance d multiplied by refractive index n. What is this called?",s:["optical path length","opl"],e:"Optical path length = n·d."},
+{w:2,t:"In the electromagnetic spectrum lecture, a band where a material transmits strongly is called a transmission ____.",s:["window","transmission window"],e:"Transmission window."},
+{w:2,t:"The quantity Φ = IA/hν divides optical power falling on an area by the energy of a single photon. What two-word name does the lecture use?",s:["photon flux"],e:"Photon flux."},
+{w:2,t:"In “Polarization at Work”, adding one polarization channel to RGB improved transparent-object segmentation from 0.543 to 0.757 mIoU. What abbreviation does the lecture use for that polarization quantity?",s:["dop","degree of polarization"],e:"DoP = Degree of Polarization."},
+
+/* P WEEK 3 */
+{w:3,t:"A gas sensor shines an IR lamp through air, passes it through a 4.26 µm filter, and measures the Beer–Lambert reduction to convert it into CO₂ concentration. What four-letter acronym describes this type of sensor?",s:["ndir"],e:"NDIR = Non-Dispersive Infrared."},
+{w:3,t:"For a quarter-wave anti-reflection film, the ideal refractive index is n_f = √(n₁·n₂). What type of “mean” is this?",s:["geometric","geometric mean"],e:"Geometric mean."},
+{w:3,t:"In total internal reflection, no power is transmitted beyond the critical angle, yet a thin field “peeks out” a few hundred nanometres past the surface. What is this field called?",s:["evanescent","evanescent field","evanescent wave"],e:"Evanescent field."},
+{w:3,t:"At the special angle θ_B = arctan(n₂/n₁), p-polarized reflection goes to zero. What physicist’s surname names this angle?",s:["brewster","brewster's angle","brewsters angle"],e:"Brewster angle."},
+{w:3,t:"For particles much smaller than the wavelength, scattering varies as 1/λ⁴. Which physicist is this scattering regime named after?",s:["rayleigh","rayleigh scattering"],e:"Rayleigh scattering."},
+{w:3,t:"The quantity 1/α, where α is the absorption coefficient, is the depth where intensity has fallen to about 37% of its original value. What is it called?",s:["penetration depth"],e:"Penetration depth."},
+{w:3,t:"Which condition must be met for total internal reflection to occur at a boundary?",o:["Light must travel from a higher index into a lower index, at an angle beyond the critical angle.","Light must travel from a lower index into a higher index, at an angle beyond the critical angle.","Light must strike a polished metal coating at exactly the Brewster angle.","Light must travel from a lower index into a higher index, at any angle below the critical angle."],a:[0],e:"Higher n → lower n, critical angle ke upar."},
+{w:3,t:"NDVI is computed as (NIR − Red)/(NIR + Red). What key advantage does the lecture give for dividing by the sum rather than using the difference alone?",o:["Dividing cancels the overall illumination level, so cloud shadows do not falsely suggest a poor harvest.","Dividing converts reflectance directly into crop yield measured in tonnes per hectare.","Dividing makes the index insensitive to water, so lakes and rivers read exactly the same as crops.","Dividing removes the need for any red band, so only one near-infrared camera is required."],a:[0],e:"Ratio illumination level cancel kar deta hai."},
+{w:3,t:"Why do clouds look white while the clear sky looks blue?",o:["Cloud droplets are much larger than the wavelength, so they scatter red, green and blue about equally.","Cloud droplets trap sunlight by total internal reflection, which works only for white light overall.","Cloud droplets are far smaller than the wavelength, so they scatter blue much more strongly than red.","Cloud droplets absorb every colour of sunlight and then re-emit only white light."],a:[0],e:"Bade droplets sab colours barabar scatter karte hain (Mie), chhote particles blue zyada (Rayleigh)."},
+{w:3,t:"When a ray of light passes at an angle from air into water, how does its direction change?",o:["It continues in a straight line because refraction only happens at curved glass surfaces.","It reflects back completely into the air because water cannot transmit light arriving at angles.","It bends away from the normal because light speeds up when it enters denser water.","It bends towards the normal because light slows down when it enters the denser water."],a:[3],e:"Denser medium mein slow, normal ki taraf bend."},
+{w:3,t:"Why does a leaf appear green to us?",o:["Chlorophyll absorbs blue and red light for photosynthesis, so the unused green light comes back out.","Chlorophyll absorbs only green light, so the leaf glows in exactly the colour it takes in.","Leaf surfaces scatter green light more strongly than other colours following the 1/λ⁴ law.","Chlorophyll emits its own green light while converting absorbed sunlight into stored chemical energy."],a:[0],e:"Blue + red absorb, green wapas aata hai."},
+{w:3,t:"Why can an ordinary silicon camera sensor not detect 1550 nm telecom light?",o:["Silicon’s band gap is too small, so 1550 nm photons are all reflected straight back.","A 1550 nm photon carries too little energy to lift an electron across silicon’s 1.12 eV band gap.","Silicon strongly absorbs 1550 nm light as heat, saturating every pixel before a signal is read.","Silicon is opaque at all infrared wavelengths because its atoms vibrate too quickly."],a:[1],e:"1550 nm photon ≈ 0.8 eV < 1.12 eV band gap."},
+
+/* P WEEK 4 */
+{w:4,t:"In “Diffraction and the Resolution Limit”, the Abbe limit is d = λ/(2NA). For a 100× oil-immersion objective with NA = 1.40, using light of wavelength 550 nm, what is d in nanometres? Round to the nearest whole number.",n:196,tol:0.5,e:"d = 550 / (2 × 1.40) = 550/2.8 ≈ 196.4 → 196."},
+{w:4,t:"Optical density is defined as OD = −log₁₀ T. A filter of OD 2 is placed directly on top of a filter of OD 3. What is the total optical density?",n:5,tol:0.01,e:"Stacked filters mein OD add hote hain: 2 + 3 = 5."},
+{w:4,t:"A flat surface covered in sub-wavelength pillars, each imposing its own phase delay, can do the same job as a curved glass lens. What is this type of flat lens called?",s:["metalens","meta lens","metasurface lens"],e:"Metalens."},
+{w:4,t:"In “Interference Basics”, a famous 1804 experiment sent light through two narrow slits and produced fringes, proving that light is a wave. What is the scientist’s surname?",s:["young","thomas young"],e:"Thomas Young, double-slit experiment."},
+{w:4,t:"Chromatic aberration scales roughly as Δf/f ≈ 1/V, where V describes how strongly a glass disperses colour. What is this “___ number” called?",s:["abbe","abbe number"],e:"Abbe number V."},
+{w:4,t:"In fluorescence microscopy, emitted light is red-shifted to a longer wavelength compared with excitation light. This red shift is called the “_____ shift”.",s:["stokes","stokes shift"],e:"Stokes shift."},
+{w:4,t:"According to “Optical Filters I”, why does every ordinary phone camera contain an infrared-cut filter?",o:["Silicon cannot detect any visible light unless infrared is removed first to activate the pixels.","Infrared light carries more energy than blue light, so it would permanently damage every silicon pixel.","Silicon still responds to infrared out to about 1107 nm, which would make foliage and skin look odd.","Infrared light heats the lens so strongly that it would crack without a filter in front of it."],a:[2],e:"Silicon ~1107 nm tak respond karta hai, IR colours bigaad deta hai."},
+{w:4,t:"In “Real Lenses: Aberrations and Aperture”, what happens to depth of field when a photographer narrows the aperture, for example from f/1.8 to f/11?",o:["It makes depth of field shallower, so only a thin slice of the scene looks acceptably sharp.","It makes depth of field deeper, so more of the scene looks sharp, at the cost of less light.","It leaves depth of field unchanged and only alters the colour balance.","It makes depth of field deeper and also increases light reaching the sensor by the same factor."],a:[1],e:"Aperture chhota → DoF deeper, lekin light kam."},
+{w:4,t:"In “Optical Filters II: Interference and Dichroics”, how does an interference filter deal with unwanted light compared with an absorptive dye filter?",o:["They convert the unwanted light into a longer wavelength, which then passes through unnoticed.","They absorb the unwanted light as heat, just like dyes, but spread it over a wider glass area.","They absorb the unwanted light more slowly, so the filter takes longer to heat under a laser.","They reflect the unwanted light back instead of absorbing it, so the filter stays cool under a laser."],a:[3],e:"Reflect karte hain, absorb nahi, isliye laser mein cool rehte hain."},
+{w:4,t:"According to “Lenses: Bending Light on Purpose”, which kind of lens brings parallel rays together to a focus?",o:["A lens that is thicker in the middle than at its edges, giving it a positive focal length.","A lens that is thinner in the middle than at its edges, giving it a negative focal length.","A lens that is thicker at its edges than in the middle, giving it a positive focal length.","A lens that is equally thick everywhere, so every part of the wavefront is delayed by the same amount."],a:[0],e:"Convex / converging lens."},
+{w:4,t:"In “Making an Image: The Thin-Lens Equation”, what is the key difference between a real image and a virtual image?",o:["A real image is caught only by the human eye, while a virtual image is caught only by a camera sensor.","A real image forms only with mirrors, while a virtual image forms only with converging glass lenses.","A real image is always upright and enlarged, while a virtual image is always inverted and reduced.","A real image forms where light actually converges and can be caught on a screen; a virtual one cannot."],a:[3],e:"Real image screen pe aati hai, virtual nahi."},
+{w:4,t:"According to “Mirrors”, why are car wing mirrors deliberately made convex?",o:["A convex mirror enlarges nearby cars, so drivers can read number plates more easily at night.","A convex mirror has no reflection losses, so it stays brighter than a flat mirror in poor weather.","A convex mirror shrinks the image, so more of the road fits in and blind spots are reduced.","A convex mirror forms a real image which can be projected directly onto the driver’s windscreen."],a:[2],e:"Wider field of view, image chhoti."},
+
+/* P WEEK 5 */
+{w:6,t:"In “From Photons to Electrons”, responsivity is R = ηλ/1240 A/W (with λ in nm). A silicon photodiode with η = 0.80 at 850 nm receives 10 µW of optical power. What photocurrent does it produce, in microamps (µA)?",n:5.5,tol:0.06,e:"R = 0.8×850/1240 ≈ 0.548 A/W, I = R·P = 0.548 × 10 µW ≈ 5.48 µA ≈ 5.5."},
+{w:6,t:"In “From Volts to Data and Module Wrap-Up”, effective number of bits is ENOB = (SNR[dB] − 1.76)/6.02. An ADC sold as 16-bit is measured to deliver an SNR of only 68 dB. What is its ENOB?",n:11,tol:0.05,e:"(68 − 1.76)/6.02 ≈ 11.0."},
+{w:6,t:"In “The Photodiode”, heat can free electrons in a photodiode with no photon involved, producing a leakage current that looks exactly like signal and roughly doubles every 10°C. What two-word name does the lecture give this current?",s:["dark current"],e:"Dark current."},
+{w:6,t:"In “From Volts to Data and Module Wrap-Up”, if a signal is sampled at less than twice its highest frequency, fast signals masquerade as slow ones. What single word names this effect?",s:["aliasing"],e:"Aliasing (9 Hz sine at 10 Hz sampling → 1 Hz dikhti hai)."},
+{w:6,t:"In “Counting Single Photons”, when an avalanche photodiode is biased past breakdown, a single carrier triggers a self-sustaining avalanche that gives one large digital pulse per photon. This operating regime is called “_____ mode”.",s:["geiger","geiger mode"],e:"Geiger mode."},
+{w:6,t:"In “Counting Single Photons”, after each detection the quenching circuit drops the bias and then restores it, and during this recovery (typically 20–100 ns) the detector cannot register any photon. What two-word term does the lecture use for this blind interval?",s:["dead time"],e:"Dead time."},
+{w:6,t:"In “The Optical Receiver”, what does a transimpedance amplifier (TIA) achieve that a plain load resistor cannot?",o:["It converts the photocurrent directly into digital bits, removing the need for any decision stage.","It cools the photodiode electrically, which halves the dark current for every ten degrees of cooling.","It uses feedback to give high gain and high bandwidth at once, avoiding the plain-resistor trade-off.","It adds avalanche gain inside the photodiode, which multiplies each electron into a large crowd."],a:[2],e:"Feedback se high gain + high bandwidth dono."},
+{w:6,t:"In “The Photodiode”, why is a photodiode normally operated with a reverse bias applied?",o:["It raises the band gap of the silicon, so the photodiode can detect longer wavelengths of light.","It widens the depletion region, so more photons are caught and the lower capacitance makes it faster.","It narrows the depletion region, which removes dark current completely and makes the diode quieter.","It turns the photodiode into a light source, so it can be tested by measuring its own emission."],a:[1],e:"Depletion region chauda, capacitance kam, speed zyada."},
+{w:6,t:"According to “The Noise Floor”, how does the signal-to-noise ratio (SNR) improve when you average more measurements, assuming the measurements are independent?",o:["It improves in direct proportion to time, so a hundred averages make the SNR a hundred times better.","It improves as the square root of time, so a hundred averages make the SNR only ten times better.","It improves with the square of time, so ten averages already make the SNR a hundred times better.","It does not improve at all, because averaging only removes thermal noise and never removes shot noise."],a:[1],e:"SNR ∝ √N."},
+{w:6,t:"According to “From Photons to Electrons”, what does a detector’s quantum efficiency η measure?",o:["The longest wavelength a detector material can absorb before it becomes fully transparent.","The fraction of incoming photons that are reflected straight back from the detector surface.","The fraction of arriving photons that actually produce a counted electron in the detector.","The amount of electrical current produced for every watt of optical power that arrives."],a:[2],e:"Arriving photons ka wo fraction jo counted electron banata hai. (D responsivity hai.)"},
+{w:6,t:"In “Image Sensors”, why did CMOS image sensors take over from CCDs in almost every camera, including phones?",o:["CMOS sensors have no read noise at all, so they record perfectly clean images in dim light.","CMOS shifts all charge to one shared amplifier, which gives a more uniform image than a CCD.","CMOS needs no colour filter mosaic, so every pixel measures red, green and blue directly.","CMOS gives every pixel its own amplifier, so readout is faster, lower power and made in standard fabs."],a:[3],e:"Har pixel ka apna amplifier."},
+{w:6,t:"According to “PIN and Avalanche Photodiodes”, why is an undoped intrinsic layer inserted between the p and n regions of a PIN photodiode?",o:["To emit light back towards the source, so the photodiode can confirm each photon it has received.","To add internal gain by impact ionisation, so each photon produces tens of electrons on average.","To block infrared light completely, so that only visible photons can reach the p-n junction.","To make the useful depleted region thick, so nearly every photon is absorbed inside the field."],a:[3],e:"Thick depleted region. (Gain wala APD hota hai, PIN nahi.)"},
+
+/* P WEEK 6 */
+{w:7,t:"In “Dispersion and Bandwidth”, chromatic pulse spreading is Δt = D · Δλ · L. Standard fibre has D = 17 ps/(nm·km). A DFB laser with linewidth 0.15 nm sends pulses over 100 km. How much does each pulse spread, in picoseconds?",n:255,tol:0.5,e:"17 × 0.15 × 100 = 255 ps."},
+{w:7,t:"In “Attenuation and Link Budgets”, an 80 km link at 1550 nm has transmitter power +3 dBm, fibre loss 0.19 dB/km, 4 connectors at 0.25 dB each, and 12 splices at 0.05 dB each. Receiver sensitivity is −24 dBm. What is the link margin (in dB)?",n:10.2,tol:0.05,e:"Loss = 15.2 + 1.0 + 0.6 = 16.8 dB. Rx power = 3 − 16.8 = −13.8 dBm. Margin = −13.8 − (−24) = 10.2 dB."},
+{w:7,t:"In “Inside the Fibre”, the quantity √(n₁² − n₂²) sets the cone of rays a fibre can accept. What two-word name does the lecture give this quantity?",s:["numerical aperture","na"],e:"Numerical aperture."},
+{w:7,t:"In “Attenuation and Link Budgets”, early fibre had a loss spike near 1383 nm caused by OH ions (water trapped in the glass), which blocked the E-band. Modern fibre removes it. What two-word name does the lecture give this spike?",s:["water peak"],e:"Water peak."},
+{w:7,t:"In “Bandwidth Limits and Module Wrap-Up”, the maximum error-free rate of any channel is C = B·log₂(1 + SNR). This capacity formula is named after the scientist who published it in 1948. What is his surname?",s:["shannon","claude shannon"],e:"Shannon capacity."},
+{w:7,t:"In “WDM: Many Colours, One Fibre”, a node along a route can pick out one wavelength and insert another while all the other channels pass straight through as light, never becoming electrical. What five-letter acronym does the lecture use for this device?",s:["roadm"],e:"ROADM = Reconfigurable Optical Add-Drop Multiplexer."},
+{w:7,t:"According to “The Whole Link”, what is the key advantage of an erbium-doped fibre amplifier (EDFA) over the electrical regenerators it replaced?",o:["It removes all chromatic dispersion in the fibre, so pulses arrive exactly as sharp as they were sent.","It converts each channel to a new wavelength, so channels can never interfere with each other again.","It detects, decides and retimes each channel’s bits, so the signal arrives at the far end noise-free.","It amplifies the light itself without reading the bits, boosting every WDM channel at the same time."],a:[3],e:"Light ko seedha amplify karta hai, saare WDM channels ek saath."},
+{w:7,t:"In “Inside the Fibre”, how is light kept inside an optical fibre over long distances?",o:["A core of slightly higher index sits inside the cladding, so light is trapped by total internal reflection.","The core has a lower index than the cladding, so light bends outwards and is trapped near the surface.","A thin silver coating on the outside of the glass reflects the light back towards the centre of the fibre.","Electrical charges in the glass attract the photons, holding the light along the axis of the fibre."],a:[0],e:"Higher-index core + TIR."},
+{w:7,t:"According to “Attenuation and Link Budgets”, why is the loss of silica fibre lowest near 1550 nm?",o:["Water absorption is strongest at 1550 nm, which cancels out every other source of loss in the glass.","Erbium in the glass absorbs all other wavelengths, leaving only 1550 nm light able to travel far.","Silica becomes perfectly transparent at 1550 nm, so no scattering or absorption occurs there at all.","Rayleigh scattering falls as 1/λ⁴ while infrared absorption rises with wavelength, and they cross near 1550 nm."],a:[3],e:"Rayleigh scattering (kam hoti) aur IR absorption (badhti) 1550 nm ke paas cross karte hain."},
+{w:7,t:"In “Dispersion and Bandwidth”, what causes chromatic dispersion, which spreads pulses even in single-mode fibre?",o:["The pulse loses power along the fibre, so its edges fade below the detector’s threshold and look wider.","No source is truly one colour, and the different colours in a pulse travel at slightly different speeds.","The two polarizations travel at identical speeds, so they interfere and stretch the pulse in time.","The pulse takes many zig-zag paths of different lengths, because the core supports hundreds of modes."],a:[1],e:"Alag wavelengths alag speed se chalte hain. (D modal dispersion hai.)"},
+{w:7,t:"In “Encoding Data on Light”, how does PAM4 double the data rate compared with simple on-off keying?",o:["It doubles the baud rate of the laser, so twice as many symbols are sent through the fibre each second.","It switches between four wavelengths, so each symbol is sent on a different colour of the laser light.","It uses four brightness levels instead of two, so each symbol carries two bits at the same baud rate.","It uses two polarizations of light, so twice as many channels can share a single wavelength band."],a:[2],e:"4 amplitude levels = 2 bits per symbol."},
+{w:7,t:"According to “Why Glass Beat Copper”, what did Kao and Hockham propose in 1966?",o:["That copper loss was caused by impurities, so purifying copper would let it outperform glass fibre.","That glass could never fall below 1000 dB/km, so fibre would only ever be useful over a few metres.","That fibre loss came from impurities, not physics, so purified glass reaching 20 dB/km would beat copper.","That fibre loss came from the laws of physics, so glass would need metal mirrors to carry light far."],a:[2],e:"Loss impurities ki wajah se tha, physics ki nahi."},
+
+/* P WEEK 7 */
+{w:8,t:"In “Why Moving Data Costs More Than Computing”, energy per bit is power divided by data rate (E_bit = P/R). A 400 Gb/s pluggable optical module draws 12 W. What is its energy per bit, in picojoules per bit (pJ/bit)?",n:30,tol:0.1,e:"12 / (400×10⁹) = 3×10⁻¹¹ J = 30 pJ/bit."},
+{w:8,t:"In “The AI Cluster Fabric”, a ring all-reduce takes t = 2·((N−1)/N)·S/B. For a large number of accelerators N, (N−1)/N ≈ 1. Each accelerator must all-reduce a 2 GB gradient over a 50 GB/s scale-out link. How long does the all-reduce take, in milliseconds?",n:80,tol:0.5,e:"t ≈ 2 × 2/50 = 0.08 s = 80 ms."},
+{w:8,t:"In “How a Data Centre Is Wired”, the two-layer leaf-spine network, in which every leaf switch connects to every spine switch so that any server reaches any other in two hops, is also described as a “folded _____” fabric.",s:["clos","folded clos"],e:"Folded Clos fabric."},
+{w:8,t:"In “The Whole Machine and Module Wrap-Up”, one of the three levers that reduce interconnect energy is that data scientists control how algorithms and models use each value fetched many times. The lecture names this lever “algorithmic _____”.",s:["reuse"],e:"Algorithmic reuse."},
+{w:8,t:"In “Powering and Cooling the Building”, the industry’s key efficiency figure is PUE, calculated as total facility power divided by the power reaching the IT equipment. What do the letters PUE stand for?",s:["power usage effectiveness","power utilization effectiveness","power utilisation effectiveness"],e:"Power Usage Effectiveness."},
+{w:8,t:"In “Links Across the Hall”, every optical module carries a two-letter reach code. Which code denotes short reach over multimode fibre, typically about 100 m inside a single hall?",s:["sr"],e:"SR = Short Reach."},
+{w:8,t:"In “Optics onto the Package”, where does most of the energy saving of co-packaged optics come from?",o:["It moves the optics onto the front panel, so failed modules can be swapped in a minute or less.","It switches from single-mode to multimode fibre, so each link carries far more bits per second.","It deletes the long electrical path across the board, so far less power is spent on electrical drivers.","It replaces the laser with a brighter one, so less light is wasted in the fibre between the switches."],a:[2],e:"Board pe lamba electrical path hat jaata hai, driver/equalisation energy bachti hai."},
+{w:8,t:"According to “The Building Behind the Model”, why did AI workloads change how data centres are designed?",o:["AI training runs only at night, so data centres had to add large batteries to store daytime power.","Training spreads one job over thousands of chips that talk constantly, so the slowest link sets the pace.","AI models need far more storage space, so halls were filled with hard drives instead of processors.","AI chips run cooler than web servers, so racks could be packed closer together without extra cooling."],a:[1],e:"Ek job hazaaron chips pe, slowest link pace set karta hai."},
+{w:8,t:"In “How a Data Centre Is Wired”, what is meant by “east-west” traffic?",o:["Traffic that flows from the power grid into the building; about 82% of it feeds the cooling system.","Traffic that flows between data centres on opposite coasts; about 82% of traffic crosses a continent.","Traffic that flows from users into the building and back; about 82% of it is ordinary web requests.","Traffic that flows server to server inside the data centre; about 82% of traffic never leaves the building."],a:[3],e:"Server-to-server traffic inside the data centre."},
+{w:8,t:"According to “Powering and Cooling the Building”, why have AI racks moved from air cooling to liquid cooling?",o:["Building codes now ban air conditioning in data centres, so every new rack must use water instead.","Liquid cooling removes the need for any power supply, because the moving water generates electricity.","An AI rack can draw about 132 kW against about 9 kW typical, and moving air cannot remove that heat.","AI racks draw so little power that fans would overcool them, so water is used to keep them warmer."],a:[2],e:"~132 kW vs ~9 kW typical, hawa itni heat nahi hata sakti."},
+{w:8,t:"In “The AI Cluster Fabric”, what does an all-reduce operation do, and why does it matter so much?",o:["Every accelerator’s weights are deleted and reloaded from disk, which takes place once per day.","Every accelerator runs its forward pass twice, so that any errors in the arithmetic are detected.","Every accelerator’s gradients are summed and shared; no one can continue until all have finished.","Every accelerator sends its results to one master chip, which then trains the model on its own."],a:[2],e:"Gradients sum + share hote hain, sab ke khatam hone tak sync point."},
+{w:8,t:"According to “Why Moving Data Costs More Than Computing”, which comparison explains why data movement dominates a chip’s energy budget?",o:["A 32-bit add costs about 1 pJ but one DRAM fetch costs about 1300 pJ, a roughly thousandfold gap.","Moving data costs nothing on-chip, so all of the energy is spent in the fans that cool the processors.","Data movement and arithmetic cost exactly the same energy, so the split simply follows the workload.","A 32-bit add costs about 1300 pJ while a DRAM fetch costs about 1 pJ, so arithmetic dominates the bill."],a:[0],e:"DRAM access arithmetic se ~1000x mehenga."},
+
+/* P WEEK 8 */
+{w:9,t:"In “Counting the Channels”, the space-bandwidth product SW = Δx·Δν counts the independent channels of a device, with Δx the aperture width and Δν = 1/pitch. A pixelated modulator has an active area of 12.8 mm × 8.0 mm and a pixel pitch of 8.0 µm. If this modulator refreshes 60 times per second, how many input values can it load per second, in millions?",n:96,tol:0.5,e:"1600 × 1000 = 1.6 million channels. × 60 fps = 96 million values/s."},
+{w:9,t:"In “The Analog Bargain”, the number of photons needed per operation for b bits of precision is N = 4^b. An optical processor works at λ = 1550 nm and needs 6-bit precision. What is the minimum optical energy per operation, in attojoules?",n:525,tol:1,e:"N = 4⁶ = 4096. E_photon = 1240/1550 = 0.8 eV = 1.2816×10⁻¹⁹ J. Total = 5.249×10⁻¹⁶ J ≈ 525 aJ."},
+{w:9,t:"In “Counting the Channels”, the input is written onto a uniform beam by a device that works like a tiny screen: each pixel changes the light passing through it, so the beam leaves carrying a data pattern. What three-letter acronym does the lecture use for this device?",s:["slm"],e:"SLM = Spatial Light Modulator."},
+{w:9,t:"In “What Light Does for Free”, linear propagation gives addition and scaling for free, but letting one signal control another (a gate, a decision, an “if”) needs the opposite property. What single word names that property?",s:["nonlinearity","non-linearity","nonlinear","non linearity"],e:"Nonlinearity."},
+{w:9,t:"In “The Analog Bargain”, photons arrive at random times, so counting N photons has an unavoidable spread of about √N, and relative noise falls only as 1/√N. What two-word name is given to this noise?",s:["shot noise"],e:"Shot noise."},
+{w:9,t:"In “Finding Patterns With Light”, a 1964 technique records a filter made from the very shape being searched for and places it in the frequency plane of a 4f system. A bright spot appears wherever that shape occurs. What two-word name is given to this kind of filter?",s:["matched filter"],e:"Matched filter."},
+{w:9,t:"According to “Why Compute With Light?”, why did processor clock speeds stop climbing around 2005?",o:["Transistors could not switch any faster, because they had already reached the speed of light itself.","Silicon wafers became too expensive to make, so manufacturers chose to add more cores instead of speed.","Electrical signals on a chip are far slower than light, so higher clock rates could never be reached.","Faster clocks would make chips overheat, because the real limit is the energy each operation turns into heat."],a:[3],e:"Power dissipation / heat asli limit hai."},
+{w:9,t:"In “What Light Does for Free”, what happens when two laser beams cross in free space?",o:["The brighter beam absorbs the dimmer one, so only a single combined beam leaves the crossing.","They short out like crossed wires, so an insulating layer is needed wherever two beams meet.","Each carries on as if the other were absent, and where they overlap their fields simply add.","They scatter off each other, so both beams lose power and change direction at the crossing point."],a:[2],e:"Beams ek dusre se pass ho jaate hain, fields superpose hote hain."},
+{w:9,t:"According to “Counting the Channels”, what sets the real ceiling on the number of channels an optical processor carries in practice?",o:["The number of copper pins on the sensor, because every channel needs its own separate copper wire.","The laser’s temperature, because a warmer laser beam can carry far fewer independent channels at once.","The modulator’s pixel count, because the wavelength and aperture limits are rarely the ones that bind first.","The speed of light, because each value must cross the whole beam before the next one is written."],a:[2],e:"Practically modulator ka pixel count limit karta hai."},
+{w:9,t:"In “The Lens That Transforms”, a pattern is placed one focal length in front of a lens. What appears one focal length behind it?",o:["A sharp, inverted image of the pattern, magnified by exactly two times its original size.","The Fourier transform of the pattern, with each position mapping to one spatial frequency.","The pattern convolved with itself, so that only its brightest features remain visible there.","A uniform bright spot, because the lens focuses all of the pattern’s light to one point."],a:[1],e:"Lens Fourier transform karta hai (2f setup)."},
+{w:9,t:"In “Multiplying and Adding With Light”, how does an optical matrix-vector multiplier carry out its multiplications and additions?",o:["Filters multiply each beam by their transmission, and each detector sums all the beams falling on it.","Detectors multiply each beam by their gain, and the filters then add the beams together in pairs.","The beams collide and exchange energy, and the energy each one gains equals the weighted sum needed.","A small digital processor inside the lens performs both steps, clocked at the frequency of the light."],a:[0],e:"Filters = multiply, detectors = sum."},
+{w:9,t:"In “Finding Patterns With Light”, why were optical correlators displaced by digital processing even though they were faster?",o:["Optical correlators gave 32-bit precision, which was far more than radar or photo work needed.","Changing the target meant making a new filter plate, while digital code could be changed instantly.","Optical correlators needed a vacuum to work, which made them far too costly for radar use.","Optical correlators found only one copy of a shape per search, while digital processing found every copy."],a:[1],e:"Optical filters reprogram karna mushkil, digital code turant badal jaata hai."}
+];
+
+var NOTES={
+ph:{name:"Photonics",sections:[
+{id:"cheat",title:"Formulas aur numbers",sub:"last-day cheat sheet",blocks:[
+ {t:"list",h:"Formulas",items:[
+  "<b>LED / photon colour:</b> λ(nm) = 1240 / E(eV). Band gap 2.0 eV → 630 nm, laal.",
+  "<b>Silicon 1550 nm kyun nahi:</b> photon 0.8 eV &lt; Si band gap 1.12 eV.",
+  "<b>Phase:</b> Δφ = 2πΔL/λ. <b>Wavenumber</b> = radians of phase per metre.",
+  "<b>Optical path length</b> = n × d.",
+  "<b>Malus:</b> I = I₀cos²θ.",
+  "<b>Photon flux:</b> Φ = IA/hν.",
+  "<b>Penetration depth</b> = 1/α (intensity ~37% reh jaati hai).",
+  "<b>Quarter-wave AR film:</b> ideal index = √(n₁n₂) (geometric mean).",
+  "<b>Rayleigh scattering</b> ∝ 1/λ⁴ (λ se bahut chhote particles).",
+  "<b>Coherence length</b> = c/Δν. <b>Laser mode spacing</b> = c/2nL.",
+  "<b>FMCW LiDAR ke liye linewidth</b> = c/(2 × range).",
+  "<b>Numerical aperture</b> = √(n₁² − n₂²).",
+  "<b>Shannon capacity:</b> C = B·log₂(1 + SNR) (1948).",
+  "<b>Energy per bit:</b> E<sub>bit</sub> = P/R.",
+  "<b>Decibel kyun:</b> optical powers ~12 orders of magnitude, log scale mein multiplication = addition."
+ ]},
+ {t:"list",h:"Numericals jo aaye",items:[
+  "<b>5.5 µA:</b> Si photodiode, η = 0.8, 850 nm, 10 µW.",
+  "<b>ENOB = 11:</b> 16-bit ADC, 68 dB SNR.",
+  "<b>255 ps:</b> chromatic spread, D = 17, 0.15 nm linewidth, 100 km.",
+  "<b>10.2 dB:</b> 80 km link ka margin.",
+  "<b>30 pJ/bit:</b> 12 W, 400 Gb/s module.",
+  "<b>80 ms:</b> all-reduce, 2 GB gradient, 50 GB/s link."
+ ]},
+ {t:"list",h:"Yaad rakhne wale numbers",items:[
+  "Optical carrier Wi-Fi se ~40,000× higher frequency.",
+  "Aankh ki sensitivity 555 nm (green) pe peak, visible spectrum ~0.5%.",
+  "WDM record: 915 channels (2025). Fibre-capacity record: 321 Tb/s (2024).",
+  "Fibre cladding 125 µm. Loss ka minimum ~1550 nm pe.",
+  "Haitz's law: 20x flux, 10x kam cost per decade (LED).",
+  "AI rack ~132 kW vs typical ~9 kW. East-west traffic ~82% building ke andar hi.",
+  "Data movement ki cost: add ~1 pJ vs DRAM ~1300 pJ.",
+  "Kao aur Hockham (1966): purified glass 20 dB/km tak pahunch ke copper ko harayega."
+ ]}
+]},
+
+{id:"w1",title:"Week 1 · Photonics, Internet & AI Hardware",sub:"past questions ka map",blocks:[
+ {t:"map",rows:[
+  ["Power per area ~1 V ke neeche kyun nahi girti","L6","Leakage current"],
+  ["Optical carrier Wi-Fi se kyun zyada room deta hai","L2","~40,000× higher carrier frequency"],
+  ["Fibre light kaise guide karti hai","L3","Total internal reflection, core-cladding"],
+  ["NN layer ka dominant operation","L5","Multiply-accumulate"],
+  ["Electronics vs photonics ka contrast","L1","electrons through metal; photons through glass/air/silicon"],
+  ["Photodiode ka output","L4","Free huye electrons ka tiny current"],
+  ["Maiman 1960 ruby device","L1","Laser"],
+  ["Google AI accelerator, 15-30× faster","L5","TPU"],
+  ["Amplifier dopant element","L3","Erbium (EDFA)"],
+  ["Hundreds of colours, ek fibre","L2","WDM"],
+  ["Serialises/deserialises between ASIC aur copper","L7","SerDes"],
+  ["min(peak, intensity × bandwidth) model","L6","Roofline model"]
+ ]},
+ {t:"qa",q:"1960 mein Maiman ne ruby crystal se kya banaya?",a:"laser. Aur LASER = Light Amplification by Stimulated Emission of Radiation."},
+ {t:"qa",q:"Ek fibre mein hundreds of colours ek saath bhejne ki technique?",a:"WDM (2025 record: 915 channels). Long-haul amplifier ka element: erbium (EDFA)."}
+]},
+
+{id:"w2",title:"Week 2 · Waves, Intensity, Phase & Polarization",sub:"past questions ka map",blocks:[
+ {t:"map",rows:[
+  ["Coherence length kya hai","L5","stable phase relation ki doori"],
+  ["Decibels kyun","L6","12 orders of magnitude, log = multiplication to addition"],
+  ["Light wave ke do fields","L1","E aur B, perpendicular"],
+  ["Vacuum se glass mein kya badalta","L3","speed, λ kam; ν same"],
+  ["Radio frequency se, light wavelength se kyun","L2","electronics radio count kar sakta hai, light nahi"],
+  ["Eye peak aur visible fraction","L4","555 nm, ~0.5%"],
+  ["I = I₀cos²θ","L7","Malus"],
+  ["Radians per metre of phase","L2","wavenumber"],
+  ["n × d","L3","optical path length"],
+  ["Band jahan material transmit karta hai","L4","transmission window"],
+  ["Φ = IA/hν","L6","photon flux"],
+  ["Polarization channel se segmentation 0.543→0.757 hota hai","L7-L8","DoP"]
+ ]},
+ {t:"qa",q:"Vacuum se glass mein kya badalta hai?",a:"speed aur wavelength dono kam, frequency same.",tr:"Frequency decrease wale options galat."},
+ {t:"qa",q:"Physical distance × refractive index ko kya kehte hain?",a:"optical path length."},
+ {t:"qa",q:"Aankh ki sensitivity kahan peak karti hai aur visible spectrum ka kitna hissa?",a:"555 nm (green), ~0.5%."},
+ {t:"qa",q:"Wo band jahan material strongly transmit karta hai",a:"transmission window."},
+ {t:"note",x:"<b>Observation:</b> Week 2 mein ek-ek shabd ke jawab zyada hain (naam wala type). Quiz mein formula ka numerical nahi aaya, par Δφ = 2πΔL/λ, 1240/λ, Malus aur dB wali conversions ke liye practice MCQs mein numericals rakhe hain."}
+]},
+
+{id:"w3",title:"Week 3 · Reflection, Absorption, Scattering",sub:"past questions ka map",blocks:[
+ {t:"map",rows:[
+  ["4.26 µm, Beer-Lambert, CO₂ sensor","L8","NDIR"],
+  ["Quarter-wave AR film ideal index √(n₁n₂)","L3","geometric mean"],
+  ["TIR ke baad bhi patla field bahar","L2","evanescent field"],
+  ["p-polarized reflection zero angle","L3 (+ W2 L7)","Brewster"],
+  ["1/λ⁴ scattering, chhote particles","L5","Rayleigh"],
+  ["1/α ka naam","L4","penetration depth"],
+  ["TIR ki condition","L2","higher→lower index, angle &gt; θ<sub>c</sub>"],
+  ["NDVI mein sum se divide kyun","L7","illumination cancel hoti hai"],
+  ["Cloud white, sky blue","L5","droplets bahut bade, sab colour barabar scatter"],
+  ["Air se paani mein ray","L1","normal ki taraf, light slow hoti hai"],
+  ["Leaf green kyun","L4","blue+red absorb, green wapas"],
+  ["Silicon 1550 nm kyun nahi","L6","photon 0.8 eV &lt; 1.12 eV gap"]
+ ]},
+ {t:"qa",q:"Air se paani mein ray ka direction kaise badalta hai?",a:"normal ki taraf bend, kyunki denser paani mein light slow hoti hai."},
+ {t:"qa",q:"Wo angle jahan p-polarized reflection zero hota hai, kis physicist ke naam se?",a:"Brewster."},
+ {t:"qa",q:"Quarter-wave AR film ka ideal index √(n₁n₂): ye kaunsa 'mean' hai?",a:"geometric mean."},
+ {t:"qa",q:"1/α wo depth jahan intensity ~37% reh jaati hai",a:"penetration depth."},
+ {t:"qa",q:"Particles λ se bahut chhote, scattering 1/λ⁴: kiske naam se?",a:"Rayleigh scattering."},
+ {t:"qa",q:"Clouds white, clear sky blue kyun?",a:"cloud droplets wavelength se bahut bade hain, to R, G, B lagbhag barabar scatter hote hain.",tr:"Droplets ko 'chhote' kehne wala option galat."},
+ {t:"qa",q:"NDVI mein difference ki jagah sum se divide kyun?",a:"divide karne se overall illumination level cancel ho jaata hai, to cloud shadow poor harvest ka jhootha signal nahi deti."}
+]},
+
+{id:"w4",title:"Week 4 · Interference, Diffraction, Filters & Lenses",sub:"PDF mein is week ka map nahi tha, sirf ye points",blocks:[
+ {t:"qa",q:"Sub-wavelength pillars wali flat surface jo curved glass lens ka kaam kare",a:"metalens."},
+ {t:"table",title:"Real vs virtual image",head:["","REAL (object f se bahar)","VIRTUAL (object f ke andar)"],rows:[
+  ["Light","sach mein wahan converge hoti hai","sirf lagta hai wahan se aa rahi hai"],
+  ["Orientation","inverted","upright"],
+  ["Screen pe","catch kar sakte ho","project nahi hoti"],
+  ["Examples","camera, projector, retina","magnifying glass, spectacles, eyepiece"]
+ ]},
+ {t:"qa",q:"Real vs virtual image ka fark?",a:"real image wahan banti hai jahan light sach mein converge hoti hai aur screen pe pakdi ja sakti hai; virtual nahi.",tr:"Aankh vs sensor wale, 'real hamesha upright' wale options galat."},
+ {t:"trap",x:"'Real image hamesha inverted hoti hai, virtual upright' yaad rakho, ulta mat likh dena."},
+ {t:"qa",q:"Car wing mirrors convex kyun?",a:"convex mirror image shrink karta hai, to road ka zyada hissa fit hota hai aur blind spots kam hote hain.",tr:"Number plate enlarge karne wala option galat.",n:"Isiliye likha hota hai: 'objects are closer than they appear.'"}
+]},
+
+{id:"w5",title:"Week 5 · Light Sources: LED & Laser",sub:"PDF mein heading cut tha, sequence se Week 5 rakha hai",blocks:[
+ {t:"map",rows:[
+  ["Band gap 2.0 eV LED kis colour ka","","630 nm, laal (λ = 1240/E<sub>g</sub>)"],
+  ["Silicon se LED kyun nahi banti","","indirect band gap"],
+  ["Flat chip se sirf ~2% light kyun nikalti","","high index, TIR, θ<sub>c</sub> ~ 17°"],
+  ["Haitz's law kya kehta hai","","20x flux, 10x kam cost per decade"],
+  ["Population inversion kyun nahi hota khud","","Boltzmann, 10<sup>−34</sup>"],
+  ["Laser ke teen parts","","gain medium, pump, cavity"],
+  ["Coherence length / mode spacing numerical","","c/Δν, c/2nL"],
+  ["VCSEL vs DFB","","850 nm datacentre vs 1550 nm long-haul"],
+  ["Direct modulation ki kamzori","","chirp"],
+  ["FMCW LiDAR ke liye linewidth","","c/(2 × range)"]
+ ]},
+ {t:"trap",x:"'Current badhane se LED ka colour badal jaata hai' galat hai. Colour = band gap, current = brightness."}
+]},
+
+{id:"w6",title:"Week 6 · Detectors & Receivers",sub:"past questions ka map",blocks:[
+ {t:"map",rows:[
+  ["Si PD, η = 0.8, 850 nm, 10 µW, current?","L1","<b>5.5 µA</b> (numerical)"],
+  ["16-bit ADC, 68 dB SNR, ENOB?","L8","<b>11</b> (numerical)"],
+  ["Heat se free electrons, doubles per 10°C","L2","dark current"],
+  ["Slow sampling se fast signal slow dikhe","L8","aliasing"],
+  ["Breakdown ke upar avalanche mode","L4","Geiger mode"],
+  ["Quench ke baad blind interval","L4","dead time"],
+  ["TIA kya achieve karta hai","L7","feedback se high gain + high bandwidth"],
+  ["Photodiode reverse bias kyun","L2","depletion region chauda, capacitance kam"],
+  ["Averaging se SNR kaise badhta hai","L6","√time (100 averages = 10x)"],
+  ["Quantum efficiency kya naapti hai","L1","counted electron wale photons ka fraction"],
+  ["CMOS ne CCD ko kyun replace kiya","L5","har pixel ka amplifier"],
+  ["PIN mein intrinsic layer kyun","L3","thick depleted region"]
+ ]},
+ {t:"qa",q:"Breakdown se upar bias karne pe ek carrier self-sustaining avalanche trigger karta hai. Is mode ka naam?",a:"Geiger mode."},
+ {t:"qa",q:"Quench ke baad recovery ke dauran detector koi photon register nahi kar sakta, ye interval?",a:"dead time."}
+]},
+
+{id:"w7",title:"Week 7 · Optical Fibre Links",sub:"PDF mein heading cut tha, sequence se Week 7 rakha hai",blocks:[
+ {t:"map",rows:[
+  ["Chromatic spread: D = 17, 0.15 nm, 100 km","L4","<b>255 ps</b> (numerical)"],
+  ["80 km link budget, margin?","L3","<b>10.2 dB</b> (numerical)"],
+  ["√(n₁² − n₂²) ka naam","L2","numerical aperture"],
+  ["1383 nm pe OH⁻ loss spike","L3","water peak"],
+  ["C = B log₂(1 + SNR), 1948","L8","Shannon"],
+  ["Wavelength add/drop, baaki pass-through","L7","ROADM"],
+  ["EDFA vs regenerator, fayda","L5","light ko seedha amplify, sab channels ek saath"],
+  ["Fibre mein light kaise rehti hai","L2","higher-index core + TIR"],
+  ["Loss 1550 nm pe minimum kyun","L3","Rayleigh ↓ aur IR absorption ↑ cross"],
+  ["Chromatic dispersion ka karan","L4","alag colours alag speed"],
+  ["PAM4 rate double kaise karta hai","L6","4 levels = 2 bits per symbol"],
+  ["Kao aur Hockham ka 1966 proposal","L1","loss impurities ka, 20 dB/km target"]
+ ]},
+ {t:"qa",q:"Kao aur Hockham ne 1966 mein kya propose kiya?",a:"fibre loss impurities ki wajah se hai, physics ki nahi, aur purified glass 20 dB/km tak pahunch ke copper ko harayega.",tr:"'copper impurities' ya 'glass kabhi 1000 dB/km se neeche nahi ja sakta' jaise ulte options."},
+ {t:"text",x:"<b>Fibre ka structure:</b> core (beech ka glass) + cladding (bahar ka glass, 125 µm) + coating. Core ka refractive index thoda zyada hota hai, to Week 3 wala total internal reflection chalta hai: light ek bounce ke baad bhi andar hi rehti hai."},
+ {t:"qa",q:"Fibre ke andar light kaise rehti hai?",a:"core ka index cladding se thoda zyada, aur TIR.",tr:"Galat options: lower-index core, silver coating, ya electrical charges."},
+ {t:"text",x:"<b>Loss kyun?</b> Do cheezein: <b>Rayleigh scattering</b> (1/λ⁴, chhoti wavelength pe zyada) aur <b>infrared absorption</b> (badi wavelength pe zyada). Dono 1550 nm ke aas paas cross karte hain, wahi minimum hai."},
+ {t:"qa",q:"Silica fibre ka loss 1550 nm ke paas sabse kam kyun?",a:"Rayleigh scattering 1/λ⁴ se girti hai, IR absorption wavelength ke saath badhti hai, aur dono 1550 nm ke paas cross karte hain.",tr:"'silica perfectly transparent hai' ya 'erbium baaki wavelengths absorb karta hai' jaise options."},
+ {t:"qa",tag:"Week 1 se connect",q:"Ek fibre mein hazaaron colours, 2025 record 915 channels, kaunsi technique?",a:"WDM. 2024 fibre-capacity record: 321 Tb/s."},
+ {t:"qa",q:"Route ka node ek wavelength nikaale, doosri daale, baaki bina electrical hue guzar jaayein. Device ka 5-letter acronym?",a:"ROADM (Reconfigurable Optical Add-Drop Multiplexer)."},
+ {t:"qa",q:"Har ~80 km pe amplifier kis element se doped?",a:"erbium (EDFA).",n:"Ye bhi poocha gaya ki 1550 nm kyun jeeta: wahin silica sabse saaf hai aur erbium amplifier wahin kaam karta hai."}
+]},
+
+{id:"w8",title:"Week 8 · Data Centres & Interconnects",sub:"PDF mein heading cut tha, sequence se Week 8 rakha hai",blocks:[
+ {t:"map",rows:[
+  ["12 W, 400 Gb/s, E<sub>bit</sub>?","L4","<b>30 pJ/bit</b> (numerical)"],
+  ["All-reduce 2 GB, 50 GB/s, time?","L7","<b>80 ms</b> (numerical)"],
+  ["Leaf-spine, 2 hops: folded ____","L2","Clos"],
+  ["Algorithmic ____ (lever)","L4/L8","reuse"],
+  ["PUE full form","L6","Power Usage Effectiveness"],
+  ["Short reach, multimode, ~100 m code","L3","SR"],
+  ["CPO ki energy saving kahan se","L5","lamba electrical path delete"],
+  ["AI ne data-centre design kyun badla","L1","slowest link pace set karta hai"],
+  ["East-west traffic kya hai","L2","server-to-server, ~82% andar hi"],
+  ["AI racks liquid cooling pe kyun","L6","~132 kW vs ~9 kW"],
+  ["All-reduce kya karta hai","L7","gradients sum + share, sab ka wait"],
+  ["Data movement kyun dominate","L4","add 1 pJ vs DRAM 1300 pJ"]
+ ]},
+ {t:"note",x:"<b>Observation:</b> 12 mein se 2 numerical (L4 aur L7), 4 short answer naam (Clos, reuse, PUE, SR), baaki concept wale."},
+ {t:"qa",q:"AI workloads ne data-centre design kyun badla?",a:"training ek job ko hazaaron chips pe failata hai jo constantly baat karte hain, to slowest link pace set karta hai.",tr:"'AI night mein chalta hai', 'zyada storage chahiye', 'AI chips thande hain'."},
+ {t:"text",x:"<b>Data centre ki wiring:</b> Rack mein server aur top-of-rack (ToR) switch ke beech 1-2 m ka <b>copper</b> hota hai. Uske baad (rack se rack, hall tak) sab <b>fibre</b> hai. Network ka layout <b>leaf-spine</b> hai: har leaf har spine se connected, to koi bhi server dusre server se sirf <b>2 hops</b> door. Isi ko <b>folded Clos</b> bhi kehte hain."},
+ {t:"qa",q:"Leaf-spine jisme har leaf har spine se juda hai, 2 hops, uska doosra naam: folded ____ fabric.",a:"Clos."},
+ {t:"qa",q:"East-west traffic kya hai?",a:"server-to-server traffic data centre ke andar; ~82% traffic building se bahar nahi jaata.",tr:"users se aane wala traffic north-south hota hai, east-west nahi."},
+ {t:"qa",q:"Interconnect energy kam karne ke teen levers mein ek jo data scientists control karte hain: algorithmic ____.",a:"reuse."},
+ {t:"qa",q:"PUE ka full form?",a:"Power Usage Effectiveness (total facility power / IT power)."}
+]}
+]},
+bd:{name:"Big Data Analytics",sections:[]}
+};
+
+(function(){
+  var KEY="nptel-bigdata-v1";
+  var store={weak:{}};
+  try{var s=localStorage.getItem(KEY);if(s)store=JSON.parse(s)||store;}catch(e){}
+  if(!store.weak)store.weak={};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+  Q.forEach(function(q,i){q.id=i;});
+  PQ.forEach(function(q,i){q.id="p"+i;});
+  var SUBJ={
+    bd:{name:"Big Data Analytics",weeks:WEEKS,Q:Q},
+    ph:{name:"Photonics",weeks:PWEEKS,Q:PQ}
+  };
+  var $=function(id){return document.getElementById(id);};
+  $("bdinfo").textContent=Q.length+" questions, "+Object.keys(WEEKS).length+" weeks";
+  $("phinfo").textContent=PQ.length+" questions, "+Object.keys(PWEEKS).length+" weeks";
+
+  var state={subj:"bd",week:0,mode:"practice",weakOnly:false,order:[],answers:{},revealed:{},text:{}};
+  function cur(){return SUBJ[state.subj];}
+
+  function show(v){$("home").classList.toggle("hide",v!=="home");$("subj").classList.toggle("hide",v!=="subj");$("notes").classList.toggle("hide",v!=="notes");window.scrollTo(0,0);}
+  function startSubj(k){state.subj=k;state.week=0;state.weakOnly=false;$("sname").textContent=cur().name;show("subj");build();}
+
+  function buildChips(){
+    var c=$("weeks");c.innerHTML="";
+    var all=[[0,"All ("+cur().Q.length+")"]];
+    var W=cur().weeks;
+    Object.keys(W).forEach(function(w){all.push([+w,"Week "+w+" - "+W[w]]);});
+    all.forEach(function(p){
+      var b=document.createElement("button");b.className="chip"+(state.week===p[0]?" on":"");b.textContent=p[1];
+      b.onclick=function(){state.week=p[0];build();};c.appendChild(b);
+    });
+  }
+
+  function pool(){
+    return cur().Q.filter(function(q){
+      if(state.week&&q.w!==state.week)return false;
+      if(state.weakOnly&&!store.weak[q.id])return false;
+      return true;
+    });
+  }
+  function weakCount(){return cur().Q.filter(function(q){return store.weak[q.id];}).length;}
+
+  function build(shuffle){
+    state.answers={};state.revealed={};state.text={};
+    var p=pool();
+    if(shuffle){for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=p[i];p[i]=p[j];p[j]=t;}}
+    state.order=p;
+    buildChips();render();
+  }
+
+  var L="ABCDEFGH";
+  function norm(x){return String(x).toLowerCase().replace(/[^a-z0-9\/\-\. ]/g,"").replace(/\s+/g," ").trim();}
+  function isCorrect(q){
+    if(q.o){
+      var sel=state.answers[q.id]||[];
+      if(sel.length!==q.a.length)return false;
+      return q.a.every(function(x){return sel.indexOf(x)>-1;});
+    }
+    var t=state.text[q.id];if(t==null||t==="")return false;
+    if(q.s){var n=norm(t);return q.s.some(function(a){return norm(a)===n;});}
+    var v=parseFloat(String(t).replace(/,/g,""));
+    return !isNaN(v)&&Math.abs(v-q.n)<=q.tol;
+  }
+  function ansText(q){
+    if(q.o)return q.a.map(function(x){return L[x];}).join(", ");
+    if(q.s)return q.s[0];
+    return String(q.n);
+  }
+
+  function render(){
+    $("wc").textContent=weakCount();
+    $("weakOnly").style.borderColor=state.weakOnly?"var(--acc)":"";
+    var list=$("list");list.innerHTML="";$("result").innerHTML="";
+    if(!state.order.length){list.innerHTML='<div class="empty">'+(state.weakOnly?"Weak list khaali hai. Badhiya!":"Koi question nahi mila.")+'</div>';updateProg();return;}
+    state.order.forEach(function(q,idx){list.appendChild(card(q,idx));});
+    updateProg();
+  }
+
+  function card(q,idx){
+    var rev=state.mode==="rev";
+    var done=!!state.revealed[q.id];
+    var sel=state.answers[q.id]||[];
+    var box=document.createElement("div");box.className="q";
+    var tag=q.o?(q.m?" &bull; multi-select":""):(q.s?" &bull; short answer":" &bull; numerical");
+    var meta=document.createElement("div");meta.className="meta";
+    meta.innerHTML="<span>Week "+q.w+" &bull; Q"+(idx+1)+"/"+state.order.length+tag+"</span>";
+    var wb=document.createElement("button");wb.className="weak"+(store.weak[q.id]?" on":"");wb.textContent=store.weak[q.id]?"★ weak":"☆ mark weak";
+    wb.onclick=function(){store.weak[q.id]=!store.weak[q.id];save();wb.className="weak"+(store.weak[q.id]?" on":"");wb.textContent=store.weak[q.id]?"★ weak":"☆ mark weak";$("wc").textContent=weakCount();};
+    meta.appendChild(wb);box.appendChild(meta);
+    var t=document.createElement("div");t.className="qt";t.textContent=q.t;box.appendChild(t);
+    if(q.fig){var f=document.createElement("div");f.className="fig";f.textContent="Note: "+q.fig;box.appendChild(f);}
+
+    if(q.o){
+      q.o.forEach(function(txt,i){
+        var b=document.createElement("button");b.className="opt";
+        var isC=q.a.indexOf(i)>-1,isS=sel.indexOf(i)>-1;
+        if(rev){b.disabled=true;if(isC)b.classList.add("ok");}
+        else if(done){
+          b.disabled=true;
+          if(isC)b.classList.add("ok");
+          else if(isS)b.classList.add("bad");
+        }else if(isS)b.classList.add("sel");
+        b.innerHTML='<span class="k">'+L[i]+'.</span><span class="tx"></span>';
+        b.querySelector(".tx").textContent=txt;
+        b.onclick=function(){
+          if(done||rev)return;
+          if(q.m){var k=sel.indexOf(i);if(k>-1)sel.splice(k,1);else sel.push(i);state.answers[q.id]=sel;box.replaceWith(card(q,idx));}
+          else{state.answers[q.id]=[i];submit(q,idx,box);}
+        };
+        box.appendChild(b);
+      });
+      if(!rev&&q.m&&!done){
+        var s=document.createElement("button");s.className="sbm";s.textContent="Submit";
+        s.onclick=function(){if(!sel.length)return;submit(q,idx,box);};box.appendChild(s);
+      }
+    }else if(!rev){
+      var row=document.createElement("div");row.className="ans";
+      var inp=document.createElement("input");inp.type="text";inp.placeholder=q.s?"Answer likh":"Number likh";
+      inp.setAttribute("autocomplete","off");inp.setAttribute("autocapitalize","off");inp.setAttribute("spellcheck","false");
+      if(!q.s)inp.setAttribute("inputmode","decimal");
+      inp.value=state.text[q.id]||"";
+      if(done){inp.disabled=true;inp.className=isCorrect(q)?"ok":"bad";}
+      row.appendChild(inp);
+      if(!done){
+        var go=document.createElement("button");go.className="sbm";go.textContent="Check";
+        var doCheck=function(){if(!inp.value.trim())return;state.text[q.id]=inp.value.trim();submit(q,idx,box);};
+        go.onclick=doCheck;inp.onkeydown=function(e){if(e.key==="Enter")doCheck();};
+        var sk=document.createElement("button");sk.className="tbtn";sk.textContent="Dikha do";
+        sk.onclick=function(){state.text[q.id]="";submit(q,idx,box);};
+        row.appendChild(go);row.appendChild(sk);
+      }
+      box.appendChild(row);
+    }
+
+    if(rev||done){
+      var ok=isCorrect(q);
+      var v=document.createElement("div");
+      if(rev){v.className="verdict ok";v.textContent="Answer: "+ansText(q);}
+      else{v.className="verdict "+(ok?"ok":"bad");v.textContent=ok?"Sahi jawab!":"Galat. Sahi answer: "+ansText(q);}
+      box.appendChild(v);
+      if(q.e){var e=document.createElement("div");e.className="exp";e.textContent=q.e;box.appendChild(e);}
+    }
+    return box;
+  }
+
+  function submit(q,idx,box){
+    state.revealed[q.id]=true;
+    if(!isCorrect(q)){store.weak[q.id]=true;save();}
+    box.replaceWith(card(q,idx));
+    $("wc").textContent=weakCount();
+    updateProg();
+  }
+
+  function updateProg(){
+    var total=state.order.length,d=0,c=0;
+    state.order.forEach(function(q){if(state.revealed[q.id]){d++;if(isCorrect(q))c++;}});
+    $("pg").style.width=(state.mode==="rev"||!total?0:Math.round(d/total*100))+"%";
+    var r=$("result");
+    if(state.mode==="practice"&&total&&d===total){
+      r.innerHTML='<div class="res"><div class="big">'+c+' / '+total+'</div><div>'+(c===total?"Perfect!":"Galat wale weak list mein save ho gaye. 'Weak list' button se dobara kar le.")+'</div></div>';
+    }else r.innerHTML="";
+  }
+
+  Array.prototype.forEach.call($("modes").children,function(b){
+    b.onclick=function(){
+      state.mode=b.getAttribute("data-m");
+      Array.prototype.forEach.call($("modes").children,function(x){x.classList.toggle("on",x===b);});
+      build();
+    };
+  });
+  $("shuf").onclick=function(){build(true);};
+  $("weakOnly").onclick=function(){state.weakOnly=!state.weakOnly;build();};
+  $("reset").onclick=function(){
+    cur().Q.forEach(function(q){delete store.weak[q.id];});
+    save();state.weakOnly=false;build();
+  };
+  /* ---------- My Notes ---------- */
+  var nState={subj:"ph",q:"",traps:false,open:{},all:false};
+  function plain(h){return String(h).replace(/<[^>]+>/g," ").toLowerCase();}
+  function blockHtml(b,q,traps){
+    var m=function(s){return !q||plain(s).indexOf(q)>-1;};
+    var h="";
+    if(b.t==="map"){
+      if(traps)return "";
+      var rows=b.rows.map(function(r,i){return {i:i,r:r};}).filter(function(o){return m(o.r.join(" "));});
+      if(!rows.length)return "";
+      h='<div class="mapl">'+rows.map(function(o){
+        return '<div class="mrow"><div class="mq"><span class="no">'+(o.i+1)+'.</span>'+o.r[0]+(o.r[1]?'<span class="lec">'+o.r[1]+'</span>':'')+'</div><div class="ma">'+o.r[2]+'</div></div>';
+      }).join("")+'</div>';
+    }else if(b.t==="qa"){
+      if(traps&&!b.tr)return "";
+      if(!m(b.q+" "+b.a+" "+(b.tr||"")+" "+(b.n||"")))return "";
+      h='<div class="qa"><span class="tag">QUIZ MEIN AAYA'+(b.tag?' ('+b.tag+')':'')+'</span><div class="qq">“'+b.q+'”</div><div class="aa">Jawab: <b>'+b.a+'</b></div>'+(b.tr?'<div class="trx"><b>Trap:</b> '+b.tr+'</div>':'')+(b.n?'<div class="trx" style="color:var(--mut)">'+b.n+'</div>':'')+'</div>';
+    }else if(b.t==="trap"){
+      if(!m(b.x))return "";
+      h='<div class="trap"><span class="tag">TRAP</span><div>'+b.x+'</div></div>';
+    }else if(b.t==="text"){
+      if(traps||!m(b.x))return "";
+      h='<div class="txt">'+b.x+'</div>';
+    }else if(b.t==="note"){
+      if(traps||!m(b.x))return "";
+      h='<div class="nt">'+b.x+'</div>';
+    }else if(b.t==="table"){
+      if(traps)return "";
+      var all=[b.title].concat(b.head).concat(b.rows.map(function(r){return r.join(" ");})).join(" ");
+      if(!m(all))return "";
+      h='<div class="tw"><div class="tt">'+b.title+'</div><table><thead><tr>'+b.head.map(function(x){return '<th>'+x+'</th>';}).join("")+'</tr></thead><tbody>'+b.rows.map(function(r){return '<tr>'+r.map(function(x,i){return i?'<td>'+x+'</td>':'<td><b>'+x+'</b></td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+    }else if(b.t==="list"){
+      if(traps)return "";
+      var items=b.items.filter(m);
+      if(!items.length)return "";
+      h='<div class="lh">'+b.h+'</div><ul>'+items.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
+    }
+    return h;
+  }
+
+  function renderNotes(){
+    var D=NOTES[nState.subj];
+    var sc=$("nSubj");sc.innerHTML="";
+    Object.keys(NOTES).forEach(function(k){
+      var b=document.createElement("button");b.className="chip"+(nState.subj===k?" on":"")+(NOTES[k].sections.length?"":" dim");
+      b.textContent=NOTES[k].name;b.onclick=function(){nState.subj=k;renderNotes();};sc.appendChild(b);
+    });
+    $("nTraps").style.borderColor=nState.traps?"var(--acc)":"";
+    $("nTraps").style.color=nState.traps?"var(--acc)":"";
+    $("nAll").textContent=nState.all?"Sab band karo":"Sab kholo";
+    var body=$("nBody"),jump=$("nJump");body.innerHTML="";jump.innerHTML="";
+    if(!D.sections.length){
+      body.innerHTML='<div class="empty">'+D.name+' ke notes abhi add nahi hue. Bhej dena, yahan points mein aa jaayenge.</div>';
+      return;
+    }
+    var q=nState.q.trim().toLowerCase(),shown=0;
+    D.sections.forEach(function(sec){
+      var parts=sec.blocks.map(function(b){return blockHtml(b,q,nState.traps);}).filter(Boolean);
+      if(!parts.length)return;
+      shown++;
+      var d=document.createElement("details");d.className="ns";d.id="ns-"+sec.id;
+      d.open=!!(q||nState.traps||nState.all||nState.open[sec.id]);
+      d.innerHTML='<summary><span>'+sec.title+'<span class="ssub">'+sec.sub+'</span></span></summary><div class="nb">'+parts.join("")+'</div>';
+      d.addEventListener("toggle",function(){nState.open[sec.id]=d.open;});
+      body.appendChild(d);
+      var c=document.createElement("button");c.className="chip";c.textContent=sec.title.split(" · ")[0];
+      c.onclick=function(){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});};
+      jump.appendChild(c);
+    });
+    if(!shown)body.innerHTML='<div class="empty">Kuch nahi mila.</div>';
+  }
+  $("nSearch").oninput=function(){nState.q=this.value;renderNotes();};
+  $("nTraps").onclick=function(){nState.traps=!nState.traps;renderNotes();};
+  $("nAll").onclick=function(){nState.all=!nState.all;if(!nState.all)nState.open={};renderNotes();};
+  $("nBack").onclick=function(){location.hash="home";};
+  $("ntinfo").textContent="Photonics short notes, points mein. Last-day revision ke liye.";
+
+  /* ---------- routing (back button phone pe kaam kare) ---------- */
+  function route(){
+    var h=(location.hash||"").replace("#","");
+    if(h==="bigdata")startSubj("bd");
+    else if(h==="photonics")startSubj("ph");
+    else if(h==="notes"){show("notes");renderNotes();}
+    else show("home");
+  }
+  $("bd").onclick=function(){location.hash="bigdata";};
+  $("ph").onclick=function(){location.hash="photonics";};
+  $("nt").onclick=function(){location.hash="notes";};
+  $("backBtn").onclick=function(){location.hash="home";};
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>
